@@ -24,7 +24,6 @@ a{color:inherit}button,input,select{font:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 
-/* ---------- Bloques base ---------- */
 .glass{background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px var(--shadow)}
 .pill-nav{padding:9px 15px;border-radius:9999px;font-size:.86rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:all .25s}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:12px 19px;font-weight:800;font-size:.9rem;color:#fff;cursor:pointer;text-decoration:none;
@@ -37,7 +36,6 @@ html.dark .chip{color:#8ED8F8;background:rgba(142,216,248,.1);border-color:rgba(
 .badge{display:inline-block;padding:4px 10px;border-radius:9999px;font-size:.65rem;font-weight:900;letter-spacing:.3px}
 .grad{background:linear-gradient(90deg,#48B9E8,#0AA6A6,#8ED8F8,#FF8A65,#48B9E8);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 
-/* ---------- Barra superior ---------- */
 .dental-strip{display:flex;justify-content:center;align-items:center;gap:12px;padding:7px 14px;background:linear-gradient(90deg,#087c83,#0aa6a6 55%,#48b9e8);color:#fff;font-size:.76rem;font-weight:700;letter-spacing:.25px;text-align:center}
 .dental-strip span:first-child{background:#ffffff22;padding:2px 9px;border-radius:20px}
 header{position:sticky;top:0;z-index:50;padding:12px 14px 0}
@@ -73,7 +71,6 @@ nav a:hover,nav button.dropbtn:hover{background:var(--soft);color:var(--pd);tran
 .dropmenu button:hover{background:linear-gradient(90deg,var(--soft),rgba(142,216,248,.18));color:var(--pd);transform:translateX(3px)}
 html.dark .dropmenu button:hover{color:#8ED8F8}
 
-/* ---------- Portada ---------- */
 main{max-width:1180px;margin:auto;padding:26px 20px 60px}
 .hero{position:relative;overflow:hidden;color:#fff;border-radius:30px;padding:clamp(30px,5vw,58px);border:1px solid rgba(255,255,255,.22);
   background-color:#042648;background-image:linear-gradient(120deg,rgba(4,38,72,.97) 0%,rgba(8,124,131,.9) 55%,rgba(10,166,166,.72) 100%),url('https://images.unsplash.com/photo-1609840114035-3c981b782dfe?q=80&w=2070&auto=format&fit=crop');
@@ -104,7 +101,6 @@ main{max-width:1180px;margin:auto;padding:26px 20px 60px}
 .f-edit:empty:before{content:attr(data-ph);color:#93a9b1;font-weight:600}
 .ficha-note{font-size:.62rem;color:#8a9ea5;margin:6px 0 0}
 
-/* ---------- Bento ---------- */
 .bento-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
 .bento{position:relative;overflow:hidden;cursor:pointer;border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
   background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.27);backdrop-filter:blur(12px);
@@ -121,7 +117,6 @@ main{max-width:1180px;margin:auto;padding:26px 20px 60px}
 .bento .chip{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.25);color:#fff}
 .bento .num{font-family:"Trebuchet MS",sans-serif;font-size:3.5rem;font-weight:900;line-height:1}
 
-/* ---------- Secciones ---------- */
 section{margin:36px 0}
 .head{margin-bottom:18px}
 .kicker,.eyebrow{display:inline-block;color:var(--pd);font-size:.72rem;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
@@ -155,7 +150,6 @@ html.dark .note{background:rgba(120,60,30,.25);border-color:rgba(255,138,101,.35
 footer{background:linear-gradient(120deg,#123b66,#087c83);color:#fff;padding:30px 20px;margin-top:20px}
 footer div{max-width:1180px;margin:auto}footer p{color:#d5f0f2;margin:5px 0;font-size:.88rem}
 
-/* ---------- Generalidades ---------- */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.74rem;font-weight:700;margin-bottom:18px}
 .crumbs a,.crumbs b{padding:5px 12px;border-radius:9999px;transition:all .25s;text-decoration:none}
 .crumbs a{background:var(--surface-strong);border:1px solid var(--line);color:var(--muted)}
@@ -201,7 +195,6 @@ table.tbl td:first-child{font-weight:800;color:var(--heading)}
 .tree-node.core b{color:#fff;font-size:.95rem}
 .tree-arrow{text-align:center;font-size:1.7rem;color:var(--p);font-weight:900}
 
-/* ---------- Explorador jerárquico ---------- */
 .blueprint-grid{border-radius:20px;padding:26px;border:1px solid var(--line);background-color:var(--surface-soft);
   background-image:linear-gradient(to right,rgba(10,166,166,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(10,166,166,.07) 1px,transparent 1px);background-size:24px 24px;overflow-x:auto}
 .tree-ae{min-width:730px}
@@ -238,7 +231,6 @@ table.tbl td:first-child{font-weight:800;color:var(--heading)}
 .ae-body img{max-width:100%;height:auto;border-radius:12px}
 .ae-text{text-align:left;font-size:.86rem;color:var(--ink);line-height:1.7}
 
-/* ---------- UML ---------- */
 .ucard{display:block;width:100%;text-align:left;padding:15px 17px;border-radius:16px;border:1px solid var(--line);background:var(--surface-strong);color:var(--ink);cursor:pointer;box-shadow:0 6px 18px var(--shadow);transition:all .25s}
 .ucard:hover{transform:translateY(-3px);border-color:var(--p)}
 .ucard.on{background:linear-gradient(135deg,var(--p),var(--pd));border-color:var(--pd);color:#fff;box-shadow:0 5px 0 rgba(8,124,131,.35)}
@@ -251,7 +243,6 @@ table.tbl td:first-child{font-weight:800;color:var(--heading)}
 .domain-item{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:12px;background:var(--surface-strong);border:1px solid var(--line);font-size:.82rem;font-weight:650;box-shadow:0 4px 12px var(--shadow)}
 .domain-item i{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
 
-/* ---------- Vista de material ---------- */
 .material-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:6px 0 20px;flex-wrap:wrap}
 .back-btn{border:1px solid var(--line);background:var(--surface-strong);color:var(--pd);padding:10px 15px;border-radius:11px;font-weight:800;cursor:pointer;transition:all .2s}
 .back-btn:hover{background:var(--p);color:#fff;border-color:var(--p);transform:translateY(-1px)}
@@ -268,7 +259,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 .material-placeholder p{max-width:520px;color:var(--muted);margin:0;font-size:.88rem}
 .material-placeholder img{max-width:100%;height:auto;border-radius:12px;box-shadow:0 10px 24px var(--shadow)}
 
-/* ---------- Modal ---------- */
 .modalbg{display:none;position:fixed;inset:0;background:rgba(0,20,30,.65);z-index:100;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(4px)}
 .modalbg.show{display:flex;animation:fadeIn .2s ease-out}
 .modal{background:var(--surface-strong);color:var(--ink);padding:26px;border-radius:20px;width:min(440px,100%);position:relative;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,20,30,.45)}
@@ -278,7 +268,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 .field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface-strong);color:var(--ink)}
 .result{display:none;background:var(--soft);padding:13px;border-radius:11px;margin-top:12px;font-size:.86rem}.result.show{display:block}
 
-/* ---------- Animaciones y responsive ---------- */
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes menuIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -314,7 +303,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 <script>try{if(localStorage.getItem('dentalia-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
 <body>
-<!-- Símbolos reutilizables -->
+
 <svg width="0" height="0" class="absolute" aria-hidden="true"><defs>
 <symbol id="tooth" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c-2.9 0-4.5 1.6-5.5 4.2-.8 2-1.4 3.6-1.6 6-.3 2.9.5 4.9 1.9 6.3 1 1 2 1.1 2.8.2.6-.7.9-2 1.2-3.6.3-1.3.5-2.9 1.2-2.9s.9 1.6 1.2 2.9c.3 1.6.6 2.9 1.2 3.6.8.9 1.8.8 2.8-.2 1.4-1.4 2.2-3.4 1.9-6.3-.2-2.4-.8-4-1.6-6C16.5 3.8 14.9 2.2 12 2.2Z"/></symbol>
 <symbol id="chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 19V5m0 14h16M8 16v-5m4 5V8m4 8v-7m4 7V6"/></symbol>
@@ -387,7 +376,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 <main>
 <div id="home-view">
 <div id="portada-view">
-  <!-- ===== PORTADA ===== -->
+  
   <section class="hero" id="inicio">
     <div class="tooth">✦</div>
     <div class="hero-grid">
@@ -456,7 +445,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 </div><div id="contenido-view" hidden>
   <button class="back-btn" data-home-target="inicio"> volver a portada</button>
 
-  <!-- ===== PROYECTO (contenido original) ===== -->
   <section id="proyecto">
     <div class="head"><span class="kicker">01 · Presentación</span><h2>Sobre el proyecto</h2><p>Control de Gestión e Historial Clínico para un Consultorio Dental.</p></div>
     <div class="two">
@@ -465,11 +453,9 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     </div>
   </section>
 
-  <!-- ===== ANÁLISIS Y DISEÑO (contenido original + explorador jerárquico) ===== -->
   <section id="analisis">
     <div class="head"><span class="kicker">02 · Desarrollo del sistema</span><h2>Análisis y diseño</h2><p>Selecciona una metodología para consultar los diagramas. Los espacios se completan con los archivos finales del equipo.</p></div>
 
-    <!-- NUEVO: exploración por capas del modelo esencial -->
     <div class="card reveal" style="margin-bottom:18px">
       <div class="ae-content-head">
         <div><span class="kicker">Modelo esencial · Exploración por capas</span><h3 style="margin:4px 0;color:var(--heading);font-family:'Trebuchet MS',sans-serif">Análisis estructural</h3></div>
@@ -521,7 +507,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
       </div>
     </div>
 
-    <!-- NUEVO: ficha del apartado seleccionado en el explorador -->
     <div class="card reveal" style="margin-bottom:18px" id="ae-content">
       <div class="ae-content-head">
         <div><span class="badge" id="ae-tag" style="background:var(--p);color:#fff">Modelo ambiental</span><h3 id="ae-title" style="margin:6px 0 0;color:var(--heading);font-family:'Trebuchet MS',sans-serif">DC · Diagrama de contexto</h3></div>
@@ -537,7 +522,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
       <div class="ae-body" id="ae-body"><div class="ae-text">Selecciona una de las opciones anteriores para abrir su material en el área de visualización.</div></div>
     </div>
 
-    <!-- Contenido original: pestañas y materiales -->
     <div class="panel">
       <div class="tabs">
         <button class="tab active" data-show="estructurado">Análisis estructurado</button>
@@ -555,7 +539,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
       <div class="viewer"><strong>Área de visualización</strong>Selecciona “Ver material” para mostrar aquí el espacio destinado al diagrama.</div></div>
 
       <div class="tabcontent" id="uml">
-        <!-- NUEVO: selector UML con ficha lateral -->
+        
         <div class="gen-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:18px">
           <button class="ucard on" data-uml="casos"><span class="lbl">Diagrama</span><span class="name">Casos de uso</span></button>
           <button class="ucard" data-uml="clases"><span class="lbl">Diagrama</span><span class="name">Diagrama de clases</span></button>
@@ -590,7 +574,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     </div>
   </section>
 
-  <!-- ===== ROLES (contenido original) ===== -->
   <section id="roles">
     <div class="head"><span class="kicker">03 · Acceso al sistema</span><h2>Roles y responsabilidades</h2><p>El acceso a la información se organiza según las funciones de cada participante.</p></div>
     <div class="grid">
@@ -600,7 +583,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     </div>
   </section>
 
-  <!-- ===== TUTORIALES (contenido original) ===== -->
   <section id="tutoriales">
     <div class="head"><span class="kicker">04 · Recursos de apoyo</span><h2>Tutoriales y documentación</h2><p>Se pueden publicar videos breves que expliquen cómo se elaboró cada diagrama.</p></div>
     <div class="two">
@@ -610,7 +592,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     <div class="note">Antes de publicar la versión final, reemplacen los espacios de ejemplo por los diagramas, documentos y videos definitivos.</div>
   </section>
 
-  <!-- ===== DOCUMENTACIÓN (contenido original) ===== -->
   <section id="documentacion">
     <div class="head"><span class="kicker">05 · Información académica</span><h2>Documentación del proyecto</h2></div>
     <div class="panel"><p>La documentación debe incluir las generalidades, el marco teórico, la planificación, el análisis estructurado y el análisis orientado a objetos.</p>
@@ -620,14 +601,13 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
   </section>
   </div>
 </div>
-<!-- ===== GENERALIDADES (secciones nuevas) ===== -->
+
 <section id="generalidades-view" hidden>
   <div class="gen-head">
     <div><span class="kicker">Generalidades y marco teórico</span><h2 style="margin:4px 0;color:var(--heading);font-family:'Trebuchet MS',sans-serif;font-size:clamp(1.7rem,3vw,2.2rem)">Documentación del proyecto</h2></div>
     <button class="back-btn" data-home-target="inicio">← Volver al inicio</button>
   </div>
 
-  <!-- 1 · Tabla de contenido -->
   <div id="g-sub-1" class="card tab-fade">
     <nav class="crumbs" data-c="Tabla de contenido"></nav>
     <h3 style="margin:0 0 16px;color:var(--heading);font-family:'Trebuchet MS',sans-serif;font-size:1.7rem">Tabla de <span class="grad">contenido</span></h3>
@@ -647,7 +627,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     </div>
   </div>
 
-  <!-- 2 · Introducción -->
   <div id="g-sub-2" class="card tab-fade" hidden>
     <nav class="crumbs" data-c="Introducción"></nav>
     <h3 style="margin:0 0 16px;color:var(--heading);font-family:'Trebuchet MS',sans-serif;font-size:1.7rem"><span class="grad">Introducción</span></h3>
@@ -659,7 +638,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span class="chip">Análisis estructurado</span><span class="chip">UML</span><span class="chip">Historial clínico</span></div>
   </div>
 
-  <!-- 3 · Antecedentes -->
   <div id="g-sub-3" class="card tab-fade" hidden>
     <nav class="crumbs" data-c="Antecedentes"></nav>
     <h3 style="margin:0 0 20px;color:var(--heading);font-family:'Trebuchet MS',sans-serif;font-size:1.7rem">Antecedentes del <span class="grad">consultorio</span></h3>
@@ -672,7 +650,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     <p style="font-size:.75rem;color:var(--muted);margin:18px 0 0">Nota: ajusta los antecedentes con los datos reales del consultorio antes de entregar la documentación final.</p>
   </div>
 
-  <!-- 4 · Planteamiento del problema -->
   <div id="g-sub-4" class="card tab-fade" hidden>
     <nav class="crumbs" data-c="Planteamiento del problema"></nav>
     <h3 style="margin:0 0 16px;color:var(--heading);font-family:'Trebuchet MS',sans-serif;font-size:1.7rem">Planteamiento del <span class="grad">problema</span></h3>
@@ -683,7 +660,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     <button class="btn" style="margin-top:10px" data-gen="5">Ver árbol de problemas</button>
   </div>
 
-  <!-- 5 · Árbol de problemas -->
   <div id="g-sub-5" class="card tab-fade" hidden>
     <nav class="crumbs" data-c="Árbol de problemas"></nav>
     <h3 style="margin:0 0 18px;color:var(--heading);font-family:'Trebuchet MS',sans-serif;font-size:1.7rem">Árbol de <span class="grad">problemas</span></h3>
@@ -707,14 +683,12 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     <div class="note">Este árbol es una propuesta redactada para Dentalia. Confirma causas y efectos con el equipo del proyecto.</div>
   </div>
 
-  <!-- 6 · Formulación del problema -->
   <div id="g-sub-6" class="card tab-fade" hidden>
     <nav class="crumbs" data-c="Formulación del problema"></nav>
     <h3 style="margin:0 0 18px;color:var(--heading);font-family:'Trebuchet MS',sans-serif;font-size:1.7rem">Formulación del <span class="grad">problema</span></h3>
     <div class="gen-quote">¿De qué manera el análisis y diseño de un sistema de gestión e historial clínico permitirá centralizar la información de pacientes y citas, ordenar el acceso según el rol de los usuarios y mejorar el seguimiento de las atenciones odontológicas en el consultorio dental?</div>
   </div>
 
-  <!-- 7 · Propósito del estudio -->
   <div id="g-sub-7" class="card tab-fade" hidden>
     <nav class="crumbs" data-c="Propósito del estudio"></nav>
     <h3 style="margin:0 0 18px;color:var(--heading);font-family:'Trebuchet MS',sans-serif;font-size:1.7rem">Propósito y <span class="grad">objetivos</span></h3>
@@ -727,7 +701,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     </div>
   </div>
 
-  <!-- 8 · Método y alcances -->
   <div id="g-sub-8" class="card tab-fade" hidden>
     <nav class="crumbs" data-c="Método y alcances"></nav>
     <h3 style="margin:0 0 18px;color:var(--heading);font-family:'Trebuchet MS',sans-serif;font-size:1.7rem">Método y <span class="grad">alcances</span></h3>
@@ -739,7 +712,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     <div class="note" style="margin-top:18px"><strong>Alcance propuesto:</strong> gestión de pacientes, citas, historial clínico básico y pagos. Quedan fuera del alcance la facturación tributaria, el procesamiento de imágenes radiológicas y la firma digital de recetas.</div>
   </div>
 
-  <!-- 9 · Planificación de actividades -->
   <div id="g-sub-9" class="card tab-fade" hidden>
     <nav class="crumbs" data-c="Planificación de actividades"></nav>
     <h3 style="margin:0 0 18px;color:var(--heading);font-family:'Trebuchet MS',sans-serif;font-size:1.7rem">Planificación de <span class="grad">actividades</span></h3>
@@ -758,7 +730,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
   </div>
 </section>
 
-<!-- ===== VISTA DE MATERIAL (contenido original) ===== -->
 <section id="material-view" hidden aria-live="polite">
   <div class="material-toolbar">
     <button class="back-btn" id="back-home">← Volver al inicio</button>
@@ -792,7 +763,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
   <div class="field"><label for="user">Usuario de demostración</label><input id="user" required placeholder="Escribe cualquier usuario"></div><div class="field"><label for="pass">Contraseña de demostración</label><input id="pass" type="password" required placeholder="Escribe cualquier contraseña"></div><button class="btn" style="width:100%">Ingresar</button></form>
   <div class="result" id="result"></div><div class="note">Este ingreso es solo demostrativo: no valida usuarios ni guarda contraseñas. Para un login real se necesita servidor, base de datos y controles de seguridad.</div></div></div>
 <script>
-/* ===== Lógica original de Dentalia (conservada) ===== */
+
 const nav=document.getElementById('nav');
 const homeView=document.getElementById('home-view');
 const materialView=document.getElementById('material-view');
@@ -801,7 +772,6 @@ const dropdowns=[...document.querySelectorAll('.dropdown')];
 
 document.getElementById('menu').onclick=()=>nav.classList.toggle('mobile');
 
-/* En pantallas táctiles el botón abre/cierra el menú; en escritorio basta pasar el cursor. */
 document.querySelectorAll('.dropdown>.dropbtn').forEach(b=>{
   b.onclick=()=>b.parentElement.classList.toggle('open');
 });
@@ -938,7 +908,6 @@ window.addEventListener('popstate',()=>{
 const modal=document.getElementById('modal');document.getElementById('open').onclick=()=>modal.classList.add('show');document.getElementById('close').onclick=()=>modal.classList.remove('show');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};
 document.getElementById('form').onsubmit=e=>{e.preventDefault();const role=document.getElementById('role').value,user=document.getElementById('user').value;const msg={Paciente:'Aquí se mostrarán sus citas y la información personal permitida.',Odontólogo:'Aquí se mostrará la agenda y el acceso autorizado a historiales clínicos.',Recepcionista:'Aquí se mostrarán pacientes, citas, pagos y reportes administrativos.'};const r=document.getElementById('result');r.textContent='Bienvenido/a, '+user+'. '+msg[role];r.classList.add('show')};
 
-/* ===== Añadidos: generalidades, tema, explorador y UML ===== */
 function showGeneralidades(idx=1,updateHistory=true){
   homeView.hidden=true;
   materialView.hidden=true;
@@ -954,13 +923,11 @@ function showGeneralidades(idx=1,updateHistory=true){
   if(updateHistory) history.pushState({view:'gen',idx},'','#generalidades/'+idx);
 }
 
-/* Migas de pan dinámicas (adaptadas a las funciones de Dentalia) */
 document.querySelectorAll('.crumbs').forEach(c=>{
   const label=c.getAttribute('data-c');
   c.innerHTML='<a href="#" data-home-target="inicio">Portada</a><i>/</i><a href="#" data-gen="1">Generalidades</a><i>/</i><b>'+label+'</b>';
 });
 
-/* Navegación por atributos de datos */
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-gen]');
   if(g){ e.preventDefault(); showGeneralidades(+g.dataset.gen); return; }
@@ -975,7 +942,6 @@ document.addEventListener('click',e=>{
   }
 });
 
-/* Tema claro / oscuro */
 const themeBtn=document.getElementById('theme-toggle');
 function syncTheme(){
   const dark=document.documentElement.classList.contains('dark');
@@ -990,7 +956,6 @@ function toggleTheme(){
 themeBtn.onclick=toggleTheme;
 syncTheme();
 
-/* Explorador jerárquico del modelo esencial */
 function setLayer(id,visible){
   const layer=document.getElementById(id);
   const brace=document.getElementById('brace-'+id);
@@ -1021,7 +986,6 @@ document.getElementById('ae-expand').onclick=()=>{
   ['ae-esencial','ae-ambiental','ae-conceptual'].forEach(id=>setLayer(id,open));
 };
 
-/* Ficha del apartado seleccionado en el explorador */
 const aeInfo={
   dd:{tag:'Modelo ambiental',title:'DD · Diccionario de datos',desc:'Estructura y significado de los datos de pacientes, citas e historias clínicas.'},
   dc:{tag:'Modelo ambiental',title:'DC · Diagrama de contexto',desc:'Frontera del sistema con los terminadores externos: paciente, odontólogo y recepcionista.'},
@@ -1041,7 +1005,6 @@ document.querySelectorAll('#ae-content .material-link').forEach(b=>{
   });
 });
 
-/* Selector UML del panel */
 const umlInfo={
   casos:{title:'Casos de uso del sistema',sub:'Interacciones entre actores y funcionalidades de Dentalia.',tag:'Ficha de modelado OO',side:'Elementos del dominio',img:'img/casos-de-uso.png',alt:'Casos de uso de Dentalia',items:['Actor: Paciente','Actor: Odontólogo','CU: Gestionar citas','CU: Registrar historial clínico','CU: Registrar pagos']},
   clases:{title:'Diagrama de clases UML',sub:'Clases del dominio, atributos, operaciones y relaciones.',tag:'Ficha de modelado OO',side:'Elementos del dominio',img:'img/diagrama-clases.png',alt:'Diagrama de clases de Dentalia',items:['Clase: Paciente','Clase: Cita','Clase: HistoriaClinica','Clase: Odontólogo','Clase: Pago']},
@@ -1078,10 +1041,8 @@ document.querySelectorAll('[data-uml]').forEach(b=>b.onclick=()=>{
   loadUmlImg(data.img,data.alt);
 });
 
-/* Imagen UML inicial (si el archivo aún no existe, se muestra el espacio reservado) */
 loadUmlImg(umlInfo.casos.img,umlInfo.casos.alt);
 
-/* Animación reveal */
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
 },{threshold:.1});
