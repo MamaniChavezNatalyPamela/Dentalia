@@ -936,6 +936,29 @@ function showMaterial(name, category, updateHistory=true){
       nextImg.style.marginTop = "20px";
       container.appendChild(nextImg);
     }
+    if (name === "Diagramas de secuencia") {
+    const titulosSecuencia = [
+      "Secuencia: Agendar cita",
+      "Secuencia: Consulta e historial clínico",
+      "Secuencia: Tratamiento y seguimiento",
+      "Secuencia: Comprobante de pago"
+    ];
+    const imgs = [baseImage, ...container.querySelectorAll(".extra-material-img")];
+    imgs.forEach((imgEl, idx) => {
+      imgEl.classList.add("extra-material-img");
+      const wrap = document.createElement("div");
+      wrap.className = "extra-material-img";
+      wrap.style.marginTop = idx === 0 ? "0" : "24px";
+      const titulo = document.createElement("h3");
+      titulo.textContent = titulosSecuencia[idx] || `Diagrama de secuencia ${idx + 1}`;
+      titulo.style.margin = "0 0 10px";
+      titulo.style.color = "var(--heading)";
+      imgEl.parentNode.insertBefore(wrap, imgEl);
+      wrap.appendChild(titulo);
+      wrap.appendChild(imgEl);
+    });
+  }
+    
   } else {
     baseImage.style.display = "none";
     empty.style.display = "block";
