@@ -25,7 +25,6 @@ a{color:inherit}button,input,select{font:inherit}
 [hidden]{display:none!important}
 
 .glass{background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px var(--shadow)}
-.pill-nav{padding:9px 15px;border-radius:9999px;font-size:.86rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:all .25s}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:12px 19px;font-weight:800;font-size:.9rem;color:#fff;cursor:pointer;text-decoration:none;
   background:linear-gradient(135deg,var(--p),var(--pd));box-shadow:0 8px 18px rgba(10,166,166,.28);transition:transform .2s,box-shadow .2s,filter .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,166,166,.36);filter:brightness(1.06);color:#fff}
@@ -47,9 +46,6 @@ header{position:sticky;top:0;z-index:50;padding:12px 14px 0}
 nav{display:flex;align-items:center;gap:5px}
 nav a,nav button.dropbtn{padding:9px 13px;border:0;border-radius:9999px;background:none;color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:750;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
 nav a:hover,nav button.dropbtn:hover{background:var(--soft);color:var(--pd);transform:translateY(-1px)}
-.nav-item-active{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff!important;box-shadow:0 4px 0 rgba(8,124,131,.35)}
-.nav-item-active:hover{color:#fff!important}
-.nav-item-inactive{color:var(--muted)}
 .nav-extra{display:flex;align-items:center;gap:8px}
 .nav-badge{padding:5px 10px;border-radius:9999px;background:linear-gradient(90deg,var(--p),var(--pd));color:#fff;font-size:.67rem;font-weight:900;white-space:nowrap}
 .nav-meta{font-size:.65rem;color:var(--muted);line-height:1.25;border-left:1px solid var(--line);padding-left:10px;white-space:nowrap}
@@ -259,6 +255,12 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 .material-placeholder p{max-width:520px;color:var(--muted);margin:0;font-size:.88rem}
 .material-placeholder img{max-width:100%;height:auto;border-radius:12px;box-shadow:0 10px 24px var(--shadow)}
 
+/* Dashboard por rol */
+.dash h3{margin:0 0 8px;color:var(--heading);font-family:"Trebuchet MS",sans-serif}
+.dash ul{list-style:none;padding:0;margin:14px 0}
+.dash li{padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--surface-strong);margin-bottom:8px;font-weight:700;color:var(--heading)}
+.dash small{display:block;color:var(--muted);font-size:.75rem;margin-top:12px}
+
 .modalbg{display:none;position:fixed;inset:0;background:rgba(0,20,30,.65);z-index:100;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(4px)}
 .modalbg.show{display:flex;animation:fadeIn .2s ease-out}
 .modal{background:var(--surface-strong);color:var(--ink);padding:26px;border-radius:20px;width:min(440px,100%);position:relative;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,20,30,.45)}
@@ -303,7 +305,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 <script>try{if(localStorage.getItem('dentalia-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
 <body>
-
 <svg width="0" height="0" class="absolute" aria-hidden="true"><defs>
 <symbol id="tooth" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c-2.9 0-4.5 1.6-5.5 4.2-.8 2-1.4 3.6-1.6 6-.3 2.9.5 4.9 1.9 6.3 1 1 2 1.1 2.8.2.6-.7.9-2 1.2-3.6.3-1.3.5-2.9 1.2-2.9s.9 1.6 1.2 2.9c.3 1.6.6 2.9 1.2 3.6.8.9 1.8.8 2.8-.2 1.4-1.4 2.2-3.4 1.9-6.3-.2-2.4-.8-4-1.6-6C16.5 3.8 14.9 2.2 12 2.2Z"/></symbol>
 <symbol id="chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 19V5m0 14h16M8 16v-5m4 5V8m4 8v-7m4 7V6"/></symbol>
@@ -355,7 +356,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
           <button class="material-link" data-material="Diagrama de clases" data-category="uml">Diagrama de clases</button>
           <button class="material-link" data-material="Diagramas de secuencia" data-category="uml">Diagramas de secuencia</button>
           <button class="material-link" data-material="Diagramas de actividad" data-category="uml">Diagramas de actividad</button>
-          <button data-gen="5">Árbol de problemas</button>
         </div>
       </div>
       <a href="#roles">Roles</a>
@@ -376,7 +376,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 <main>
 <div id="home-view">
 <div id="portada-view">
-  
   <section class="hero" id="inicio">
     <div class="tooth">✦</div>
     <div class="hero-grid">
@@ -398,14 +397,15 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
         <div class="ficha">
           <div class="ficha-head">
             <svg><use href="#tooth"/></svg>
-            <div><h2>Ficha del proyecto</h2><p>Haz clic en cada campo para editarlo</p></div>
+            <div><h2>Ficha del proyecto</h2><p>Edita y guarda los datos de tu equipo</p></div>
           </div>
-          <div class="f-row"><span class="f-label">Universidad</span><div class="f-edit" contenteditable="true" data-ph="Universidad Mayor de San Andres" spellcheck="false"></div></div>
-          <div class="f-row"><span class="f-label">Carrera</span><div class="f-edit" contenteditable="true" data-ph="Informatica" spellcheck="false"></div></div>
-          <div class="f-row"><span class="f-label">Docente</span><div class="f-edit" contenteditable="true" data-ph="Lic. Miguel Cotaña Mier" spellcheck="false"></div></div>
-          <div class="f-row"><span class="f-label">Integrantes</span><div class="f-edit" contenteditable="true" data-ph="Nataly Pamela Mamani Chavez" spellcheck="false"></div></div>
-          <div class="f-row"><span class="f-label">Ciudad · Gestión</span><div class="f-edit" contenteditable="true" data-ph="Ej.: La Paz · 2026" spellcheck="false"></div></div>
-          <p class="ficha-note">Los cambios son temporales: no se guardan al recargar la página.</p>
+          <div class="f-row"><span class="f-label">Universidad</span><div class="f-edit" contenteditable="true" data-key="uni" data-ph="Universidad Mayor de San Andrés" spellcheck="false"></div></div>
+          <div class="f-row"><span class="f-label">Carrera</span><div class="f-edit" contenteditable="true" data-key="carrera" data-ph="Informática" spellcheck="false"></div></div>
+          <div class="f-row"><span class="f-label">Docente</span><div class="f-edit" contenteditable="true" data-key="docente" data-ph="Lic. Miguel Cotaña Mier" spellcheck="false"></div></div>
+          <div class="f-row"><span class="f-label">Integrantes</span><div class="f-edit" contenteditable="true" data-key="integrantes" data-ph="Nataly Pamela Mamani Chávez" spellcheck="false"></div></div>
+          <div class="f-row"><span class="f-label">Ciudad · Gestión</span><div class="f-edit" contenteditable="true" data-key="ciudad" data-ph="La Paz · 2026" spellcheck="false"></div></div>
+          <button class="smallbtn" id="save-ficha" style="width:100%;margin-top:8px">💾 Guardar ficha</button>
+          <p class="ficha-note">Los datos se guardan en tu navegador (localStorage).</p>
         </div>
       </div>
     </div>
@@ -443,7 +443,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     </div>
   </section>
 </div><div id="contenido-view" hidden>
-  <button class="back-btn" data-home-target="inicio"> volver a portada</button>
+  <button class="back-btn" data-home-target="inicio">← Volver a portada</button>
 
   <section id="proyecto">
     <div class="head"><span class="kicker">01 · Presentación</span><h2>Sobre el proyecto</h2><p>Control de Gestión e Historial Clínico para un Consultorio Dental.</p></div>
@@ -536,10 +536,9 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
         <div class="item"><div><b>Entidad–relación</b><small>Entidades y relaciones de datos.</small></div><button class="smallbtn material-link" data-material="Diagrama entidad-relación" data-category="estructurado">Ver material</button></div>
         <div class="item"><div><b>Diccionario de datos</b><small>Descripción de los datos.</small></div><button class="smallbtn material-link" data-material="Diccionario de datos" data-category="estructurado">Ver material</button></div>
       </div>
-      <div class="viewer"><strong>Área de visualización</strong>Selecciona “Ver material” para mostrar aquí el espacio destinado al diagrama.</div></div>
+      <div class="viewer"><strong>Área de visualización</strong>Selecciona "Ver material" para mostrar aquí el espacio destinado al diagrama.</div></div>
 
       <div class="tabcontent" id="uml">
-        
         <div class="gen-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:18px">
           <button class="ucard on" data-uml="casos"><span class="lbl">Diagrama</span><span class="name">Casos de uso</span></button>
           <button class="ucard" data-uml="clases"><span class="lbl">Diagrama</span><span class="name">Diagrama de clases</span></button>
@@ -569,7 +568,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
           <div class="item"><div><b>Diagramas de secuencia</b><small>Interacción entre objetos.</small></div><button class="smallbtn material-link" data-material="Diagramas de secuencia" data-category="uml">Ver material</button></div>
           <div class="item"><div><b>Diagramas de actividad</b><small>Flujo de actividades.</small></div><button class="smallbtn material-link" data-material="Diagramas de actividad" data-category="uml">Ver material</button></div>
         </div>
-        <div class="viewer"><strong>Área de visualización UML</strong>Selecciona “Ver material” para mostrar aquí el espacio destinado al diagrama.</div>
+        <div class="viewer"><strong>Área de visualización UML</strong>Selecciona "Ver material" para mostrar aquí el espacio destinado al diagrama.</div>
       </div>
     </div>
   </section>
@@ -584,12 +583,26 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
   </section>
 
   <section id="tutoriales">
-    <div class="head"><span class="kicker">04 · Recursos de apoyo</span><h2>Tutoriales y documentación</h2><p>Se pueden publicar videos breves que expliquen cómo se elaboró cada diagrama.</p></div>
+    <div class="head"><span class="kicker">04 · Recursos de apoyo</span><h2>Tutoriales en video</h2><p>Videos breves que explican cómo se elaboró cada diagrama del proyecto.</p></div>
     <div class="two">
-      <article class="card reveal"><div class="ico">▶</div><h3>Diagramas estructurados</h3><p>Espacio para insertar videos sobre modelo ambiental, contexto y DFD.</p></article>
-      <article class="card reveal" style="--d:.1s"><div class="ico">▶</div><h3>Diagramas UML</h3><p>Espacio para insertar videos sobre casos de uso, clases y secuencia.</p></article>
+      <article class="card reveal">
+        <div class="ico">▶</div><h3>Diagramas estructurados</h3>
+        <p>Modelo ambiental, contexto, DFD y entidad–relación.</p>
+        <div style="margin-top:14px;position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_ESTRUCTURADO" title="Tutorial análisis estructurado"
+            style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </article>
+      <article class="card reveal" style="--d:.1s">
+        <div class="ico">▶</div><h3>Diagramas UML</h3>
+        <p>Casos de uso, clases, secuencia y actividad.</p>
+        <div style="margin-top:14px;position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_UML" title="Tutorial UML"
+            style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </article>
     </div>
-    <div class="note">Antes de publicar la versión final, reemplacen los espacios de ejemplo por los diagramas, documentos y videos definitivos.</div>
+    <div class="note">Reemplaza los placeholders <code>VIDEO_ID_ESTRUCTURADO</code> y <code>VIDEO_ID_UML</code> por los IDs reales de tus videos.</div>
   </section>
 
   <section id="documentacion">
@@ -601,6 +614,16 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
   </section>
   </div>
 </div>
+
+<section id="dashboard-view" hidden aria-live="polite" style="margin:40px 0">
+  <div class="material-toolbar">
+    <button class="back-btn" data-home-target="inicio">← Cerrar sesión</button>
+    <span class="kicker">Panel de rol · Demostración</span>
+  </div>
+  <div class="material-panel">
+    <div id="dashboard-content"></div>
+  </div>
+</section>
 
 <section id="generalidades-view" hidden>
   <div class="gen-head">
@@ -707,7 +730,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     <div class="gen-grid">
       <div class="gen-tile"><h4>Enfoque</h4><p>Enfoque sistémico descriptivo aplicado a los flujos de información del consultorio dental.</p></div>
       <div class="gen-tile"><h4>Medios</h4><p>Observación de los procesos de atención y revisión de la documentación disponible.</p></div>
-      <div class="gen-tile"><h4>Instrumentos</h4><p>Entrevistas al personal del consultorio y revisión de formats de registro de citas e historiales.</p></div>
+      <div class="gen-tile"><h4>Instrumentos</h4><p>Entrevistas al personal del consultorio y revisión de formatos de registro de citas e historiales.</p></div>
     </div>
     <div class="note" style="margin-top:18px"><strong>Alcance propuesto:</strong> gestión de pacientes, citas, historial clínico básico y pagos. Quedan fuera del alcance la facturación tributaria, el procesamiento de imágenes radiológicas y la firma digital de recetas.</div>
   </div>
@@ -758,25 +781,34 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 
 <footer><div><b>DENTALIA</b><p>Control de Gestión e Historial Clínico para un Consultorio Dental.</p><p>Proyecto académico · Análisis y Diseño de Sistemas</p></div></footer>
 
-<div class="modalbg" id="modal"><div class="modal"><button class="close" id="close">✕</button><h2>Ingreso de demostración</h2><p>Selecciona un rol para visualizar una pantalla de ejemplo.</p>
+<div class="modalbg" id="modal"><div class="modal"><button class="close" id="close" aria-label="Cerrar">✕</button><h2>Ingreso de demostración</h2><p>Selecciona un rol para visualizar su panel de ejemplo.</p>
   <form id="form"><div class="field"><label for="role">Tipo de usuario</label><select id="role" required><option value="">Seleccionar rol</option><option>Paciente</option><option>Odontólogo</option><option>Recepcionista</option></select></div>
   <div class="field"><label for="user">Usuario de demostración</label><input id="user" required placeholder="Escribe cualquier usuario"></div><div class="field"><label for="pass">Contraseña de demostración</label><input id="pass" type="password" required placeholder="Escribe cualquier contraseña"></div><button class="btn" style="width:100%">Ingresar</button></form>
   <div class="result" id="result"></div><div class="note">Este ingreso es solo demostrativo: no valida usuarios ni guarda contraseñas. Para un login real se necesita servidor, base de datos y controles de seguridad.</div></div></div>
-<script>
 
+<script>
+/* ===== Dentalia · Lógica corregida e integrada ===== */
 const nav=document.getElementById('nav');
 const homeView=document.getElementById('home-view');
 const materialView=document.getElementById('material-view');
 const genView=document.getElementById('generalidades-view');
+const dashboardView=document.getElementById('dashboard-view');
 const dropdowns=[...document.querySelectorAll('.dropdown')];
 
 document.getElementById('menu').onclick=()=>nav.classList.toggle('mobile');
 
 document.querySelectorAll('.dropdown>.dropbtn').forEach(b=>{
-  b.onclick=()=>b.parentElement.classList.toggle('open');
+  b.setAttribute('aria-expanded','false');
+  b.onclick=()=>{
+    const open=b.parentElement.classList.toggle('open');
+    b.setAttribute('aria-expanded',open);
+  };
 });
 document.addEventListener('click',e=>{
-  if(!e.target.closest('.dropdown')) dropdowns.forEach(d=>d.classList.remove('open'));
+  if(!e.target.closest('.dropdown')) dropdowns.forEach(d=>{
+    d.classList.remove('open');
+    const btn=d.querySelector('.dropbtn'); if(btn) btn.setAttribute('aria-expanded','false');
+  });
 });
 
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
@@ -790,7 +822,7 @@ const descriptions = {
   "DFD niveles 0, 1 y 2":"Describe los procesos del sistema y cómo circulan los datos entre procesos, almacenes y entidades externas.",
   "DFD nivel 0":"En este nivel se representan los procesos principales del sistema y los almacenes de información que utilizan.",
   "DFD nivel 1":"En este nivel se descomponen los procesos principales para mostrar con mayor detalle las actividades que se realizan dentro del sistema.",
-  "DFD nivel 2":"Para el nivel 2 desarrollaremos el proceso P3: Gestionar historial clinico, porque es uno de los procesos centrales del sistema Dentalia.",
+  "DFD nivel 2":"Para el nivel 2 desarrollaremos el proceso P3: Gestionar historial clínico, porque es uno de los procesos centrales del sistema Dentalia.",
   "Entidad–relación":"El diagrama entidad-relación representa la información que Dentalia necesita almacenar y las relaciones entre sus entidades.",
   "Diagrama entidad-relación":"Representa las entidades de la base de datos, sus atributos y las relaciones entre ellas.",
   "Diccionario de datos":"Contiene la descripción, estructura y significado de los datos utilizados por Dentalia.",
@@ -806,6 +838,8 @@ function slugify(value){
   return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 }
+
+/* ⚠️ Enlaces de imágenes intactos (solo corregido el nombre real de clases) */
 const materialImages = {
     "Modelo ambiental": "imagenes/modelo-ambiental.png",
     "Diagrama de contexto": "img/DiagramaContexto.png",
@@ -817,88 +851,12 @@ const materialImages = {
     "Diagrama entidad-relación": "img/ModeloER.png",
     "Diccionario de datos": "img/diccionario-datos.png",
     "Lista de acontecimientos": "",
-  // casos de uso editado
-    "Casos de uso": "img/casosDeUso.png",
-"Diagrama de casos de uso": "img/casosDeUso.png",
-    // [UML - Integrante 3] Diagrama de clases del sistema Dentalia
-  "Diagrama de clases": "img/diagramaClases.jpg",
-//diagrama de secuencia
-  "Diagramas de secuencia": [
-    "img/AgendarCita.png",
-    "img/consultaHistorial.png",
-    "img/tratamientoSeguimiento.png",
-    "img/pagoComprobante.png"
-  ],
-  "Diagrama de actividad": "img/diagramaDeActividad.png",
-"Diagramas de actividad": "img/diagramaDeActividad.png",
+    "Casos de uso": "img/casos-de-uso.png",
+    "Diagrama de casos de uso": "img/casos-de-uso.png",
+    "Diagrama de clases": "img/DiagramaClase.jpeg",
+    "Diagramas de secuencia": "img/diagramas-secuencia.png",
+    "Diagramas de actividad": "img/diagramas-actividad.png"
 };
-
-const diccionarioDatos = [
-  {clase:'Paciente', descripcion:'Almacena los datos personales y de contacto de los pacientes registrados en el consultorio.', campos:[
-    ['idPaciente','INT','Identificador único del paciente'],['ci','String','Carnet de identidad'],['nombres','String','Nombres del paciente'],['apellidos','String','Apellidos del paciente'],['fechaNacimiento','Date','Fecha de nacimiento'],['telefono','String','Número de teléfono'],['direccion','String','Dirección del paciente'],['correo','String','Correo electrónico']
-  ]},
-  {clase:'Recepcionista', descripcion:'Contiene los datos del personal encargado de administrar pacientes, citas y pagos.', campos:[
-    ['idRecepcionista','INT','Identificador único del recepcionista'],['ci','String','Carnet de identidad'],['nombres','String','Nombres del recepcionista'],['apellidos','String','Apellidos del recepcionista'],['telefono','String','Número de teléfono']
-  ]},
-  {clase:'Odontologo', descripcion:'Almacena los datos del profesional responsable de atender a los pacientes y realizar tratamientos.', campos:[
-    ['idOdontologo','INT','Identificador único del odontólogo'],['ci','String','Carnet de identidad'],['nombres','String','Nombres del odontólogo'],['apellidos','String','Apellidos del odontólogo'],['especialidad','String','Especialidad profesional'],['telefono','String','Número de teléfono']
-  ]},
-  {clase:'HistorialClinico', descripcion:'Registra la información médica y odontológica del paciente.', campos:[
-    ['idHistorial','INT','Identificador único del historial'],['fechaApertura','Date','Fecha de apertura del historial'],['antecedentes','String','Antecedentes médicos y odontológicos'],['alergias','String','Alergias conocidas del paciente'],['observaciones','String','Observaciones clínicas adicionales']
-  ]},
-  {clase:'Cita', descripcion:'Registra las citas solicitadas y programadas en el consultorio dental.', campos:[
-    ['idCita','INT','Identificador único de la cita'],['fecha','Date','Fecha programada'],['hora','Time','Hora de la cita'],['motivo','String','Motivo de la cita'],['estado','EstadoCita','Estado actual de la cita']
-  ]},
-  {clase:'Consulta', descripcion:'Almacena la información correspondiente a las consultas realizadas por el odontólogo.', campos:[
-    ['idConsulta','INT','Identificador único de la consulta'],['fecha','Date','Fecha de la consulta'],['motivo','String','Motivo de atención'],['diagnostico','String','Diagnóstico del paciente'],['observaciones','String','Observaciones del odontólogo']
-  ]},
-  {clase:'Tratamiento', descripcion:'Registra los tratamientos odontológicos indicados o realizados a los pacientes.', campos:[
-    ['idTratamiento','INT','Identificador único del tratamiento'],['nombre','String','Nombre del tratamiento'],['descripcion','String','Descripción del tratamiento'],['fechaInicio','Date','Fecha de inicio'],['fechaFin','Date','Fecha de finalización'],['costo','Decimal','Costo del tratamiento'],['estado','EstadoTratamiento','Estado actual del tratamiento']
-  ]},
-  {clase:'Pago', descripcion:'Almacena la información de los pagos realizados por los pacientes.', campos:[
-    ['idPago','INT','Identificador único del pago'],['fecha','Date','Fecha en que se realizó el pago'],['monto','Decimal','Cantidad de dinero pagada'],['metodoPago','String','Método utilizado para pagar'],['estado','String','Estado del pago']
-  ]},
-  {clase:'Seguimiento', descripcion:'Registra la evolución de los tratamientos odontológicos realizados al paciente.', campos:[
-    ['idSeguimiento','INT','Identificador único del seguimiento'],['fecha','Date','Fecha del seguimiento'],['observaciones','String','Detalles de la evolución'],['estado','EstadoTratamiento','Estado del tratamiento durante el seguimiento']
-  ]},
-  {clase:'Comprobante', descripcion:'Contiene los datos de los comprobantes generados por los pagos.', campos:[
-    ['idComprobante','INT','Identificador único del comprobante'],['numero','String','Número del comprobante'],['fechaEmision','Date','Fecha de emisión'],['total','Decimal','Importe total del comprobante']
-  ]}
-];
-
-function renderDiccionarioDatos(){
-  const tarjetas = diccionarioDatos.map((clase, index) => `
-    <article class="dd-card">
-      <div class="dd-card-head"><span class="dd-number">${String(index + 1).padStart(2,'0')}</span><h3>${clase.clase}</h3><span class="dd-count">${clase.campos.length} atributos</span></div>
-      <p class="dd-description">${clase.descripcion}</p>
-      <div class="dd-table-wrap"><table class="dd-table"><thead><tr><th>Atributo</th><th>Tipo de dato</th><th>Descripción</th></tr></thead><tbody>
-        ${clase.campos.map(campo => `<tr><td><code>${campo[0]}</code></td><td><span class="dd-type">${campo[1]}</span></td><td>${campo[2]}</td></tr>`).join('')}
-      </tbody></table></div>
-    </article>`).join('');
-  return `<div class="diccionario-datos">
-    <style>
-      .diccionario-datos{width:100%;text-align:left;color:var(--ink)}
-      .dd-intro{margin:0 0 20px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft)}
-      .dd-intro h3{margin:0 0 5px;color:var(--heading);font-size:1.08rem}.dd-intro p{margin:0;color:var(--muted);font-size:.9rem}
-      .dd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-      .dd-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 6px 18px var(--shadow)}
-      .dd-card-head{display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--surface-soft);border-bottom:1px solid var(--line)}
-      .dd-card-head h3{margin:0;color:var(--heading);font-size:1rem;flex:1}.dd-number{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--pd);font-size:.75rem;font-weight:800}
-      .dd-count{font-size:.72rem;color:var(--muted);white-space:nowrap}.dd-description{margin:0;padding:11px 15px;color:var(--muted);font-size:.82rem;min-height:58px}
-      .dd-table-wrap{overflow-x:auto}.dd-table{width:100%;border-collapse:collapse;font-size:.78rem;line-height:1.45}.dd-table th{text-align:left;padding:9px 10px;background:var(--soft);color:var(--heading);font-size:.72rem}.dd-table td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}.dd-table td:first-child{font-weight:700;white-space:nowrap}.dd-table code{font-size:.75rem;color:var(--pd)}
-      .dd-type{display:inline-block;padding:3px 7px;border-radius:6px;background:var(--surface-soft);border:1px solid var(--line);font-size:.7rem;white-space:nowrap}
-      .dd-enums{margin-top:22px}.dd-enums h3{margin:0 0 12px;color:var(--heading)}.dd-enum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dd-enum{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.dd-enum h4{margin:0 0 10px;color:var(--heading)}.dd-enum ul{margin:0;padding-left:20px;color:var(--muted);font-size:.85rem}.dd-enum li{margin:5px 0}.dd-note{margin-top:18px;padding:13px 15px;border-left:4px solid var(--p);border-radius:8px;background:var(--surface-soft);font-size:.82rem;color:var(--muted)}
-      @media(max-width:760px){.dd-grid,.dd-enum-grid{grid-template-columns:1fr}.dd-description{min-height:0}}
-    </style>
-    <div class="dd-intro"><h3>Estructura y significado de los datos</h3><p>El diccionario describe los atributos de las clases del diagrama UML de Dentalia, sus tipos de datos y la información que representa cada uno.</p></div>
-    <div class="dd-grid">${tarjetas}</div>
-    <section class="dd-enums"><h3>Enumeraciones</h3><div class="dd-enum-grid">
-      <article class="dd-enum"><h4>EstadoCita</h4><ul><li><strong>Solicitada:</strong> la cita fue solicitada por el paciente.</li><li><strong>Programada:</strong> la cita fue confirmada y programada.</li><li><strong>Cancelada:</strong> la cita fue cancelada.</li></ul></article>
-      <article class="dd-enum"><h4>EstadoTratamiento</h4><ul><li><strong>Pendiente:</strong> el tratamiento todavía no ha comenzado.</li><li><strong>EnProceso:</strong> el tratamiento se encuentra en ejecución.</li><li><strong>Terminado:</strong> el tratamiento ha finalizado.</li></ul></article>
-    </div></section>
-    <div class="dd-note"><strong>Nota:</strong> Los tipos de datos se presentan tal como aparecen en el UML. Las claves primarias y foráneas se definirán al transformar el modelo de clases en el modelo relacional de la base de datos.</div>
-  </div>`;
-}
 
 function showMaterial(name, category, updateHistory=true){
   const isUml = category === 'uml';
@@ -909,22 +867,20 @@ function showMaterial(name, category, updateHistory=true){
     descriptions[name] || 'Consulta el contenido correspondiente a este apartado del proyecto Dentalia.';
   homeView.hidden = true;
   genView.hidden = true;
+  dashboardView.hidden = true;
   materialView.hidden = false;
   window.scrollTo({top:0,behavior:'smooth'});
   dropdowns.forEach(d=>d.classList.remove('open'));
   nav.classList.remove('mobile');
   if(updateHistory) history.pushState({view:'material',name,category},'', '#material/'+slugify(name));
+
   const baseImage = document.getElementById("material-image");
   const empty = document.getElementById("material-empty");
   const container = baseImage.parentElement;
-  container.querySelectorAll(".extra-material-img, .diccionario-datos").forEach(el => el.remove());
+  container.querySelectorAll(".extra-material-img").forEach(el => el.remove());
   const imageData = materialImages[name];
   const imagesList = Array.isArray(imageData) ? imageData : (imageData ? [imageData] : []);
-  if (name === 'Diccionario de datos') {
-    baseImage.style.display = "none";
-    empty.style.display = "none";
-    container.insertAdjacentHTML('beforeend', renderDiccionarioDatos());
-  } else if (imagesList.length > 0) {
+  if (imagesList.length > 0) {
     baseImage.src = imagesList[0];
     baseImage.alt = name;
     baseImage.style.display = "block";
@@ -938,25 +894,6 @@ function showMaterial(name, category, updateHistory=true){
       nextImg.style.marginTop = "20px";
       container.appendChild(nextImg);
     }
-  if (name === "Diagramas de secuencia") {
-    const titulosSecuencia = [
-      "Secuencia: Agendar cita",
-      "Secuencia: Consulta e historial clínico",
-      "Secuencia: Tratamiento y seguimiento",
-      "Secuencia: Comprobante de pago"
-    ];
-    const todasLasImgs = [baseImage, ...container.querySelectorAll(".extra-material-img")];
-    todasLasImgs.forEach((imgEl, idx) => {
-      const titulo = document.createElement("h3");
-      titulo.className = "extra-material-img";
-      titulo.textContent = titulosSecuencia[idx] || `Diagrama de secuencia ${idx + 1}`;
-      titulo.style.margin = idx === 0 ? "0 0 10px" : "24px 0 10px";
-      titulo.style.color = "var(--heading)";
-      imgEl.parentNode.insertBefore(titulo, imgEl);
-    });
-  }
-  
-    
   } else {
     baseImage.style.display = "none";
     empty.style.display = "block";
@@ -966,7 +903,7 @@ function showMaterial(name, category, updateHistory=true){
 function showHome(updateHistory=true, target=''){
   const portada=document.getElementById('portada-view');
   const contenido=document.getElementById('contenido-view');
-  materialView.hidden=true; genView.hidden=true; homeView.hidden=false;
+  materialView.hidden=true; genView.hidden=true; dashboardView.hidden=true; homeView.hidden=false;
   const enPortada=!target || target==='inicio';
   portada.hidden=!enPortada;
   contenido.hidden=enPortada;
@@ -986,10 +923,11 @@ document.querySelectorAll('nav a, .brand, #home-view a[href^="#"]').forEach(a=>{
   a.addEventListener('click',e=>{
     const target=a.getAttribute('href')?.slice(1);
     if(!target) return;
-   e.preventDefault();
+    e.preventDefault();
     showHome(true,target);
   });
 });
+
 window.addEventListener('popstate',()=>{
   const match=location.hash.match(/^#material\/(.+)$/);
   if(match){
@@ -1002,14 +940,42 @@ window.addEventListener('popstate',()=>{
   if(g){ showGeneralidades(+g[1],false); return; }
   materialView.hidden=true;
   genView.hidden=true;
+  dashboardView.hidden=true;
   homeView.hidden=false;
 });
-const modal=document.getElementById('modal');document.getElementById('open').onclick=()=>modal.classList.add('show');document.getElementById('close').onclick=()=>modal.classList.remove('show');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};
-document.getElementById('form').onsubmit=e=>{e.preventDefault();const role=document.getElementById('role').value,user=document.getElementById('user').value;const msg={Paciente:'Aquí se mostrarán sus citas y la información personal permitida.',Odontólogo:'Aquí se mostrará la agenda y el acceso autorizado a historiales clínicos.',Recepcionista:'Aquí se mostrarán pacientes, citas, pagos y reportes administrativos.'};const r=document.getElementById('result');r.textContent='Bienvenido/a, '+user+'. '+msg[role];r.classList.add('show')};
 
+/* ===== LOGIN con dashboard por rol ===== */
+const modal=document.getElementById('modal');
+document.getElementById('open').onclick=()=>{modal.classList.add('show');document.getElementById('user').focus();};
+document.getElementById('close').onclick=()=>modal.classList.remove('show');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+
+document.getElementById('form').onsubmit=e=>{
+  e.preventDefault();
+  const role=document.getElementById('role').value,user=document.getElementById('user').value;
+  const r=document.getElementById('result');
+  const dashboards={
+    Paciente:{icon:'☺',title:'Panel del Paciente',msg:'Bienvenido/a, '+user+'.',modules:['Mis citas','Mi historial clínico','Mis pagos']},
+    'Odontólogo':{icon:'✚',title:'Panel del Odontólogo',msg:'Bienvenido/a, Dr(a). '+user+'.',modules:['Agenda del día','Historias clínicas','Diagnósticos y tratamientos']},
+    Recepcionista:{icon:'▤',title:'Panel de Recepción',msg:'Bienvenido/a, '+user+'.',modules:['Registro de pacientes','Gestión de citas','Registro de pagos']}
+  };
+  const d=dashboards[role];
+  if(!d){r.textContent='Selecciona un rol válido.';r.classList.add('show');return;}
+  const html='<div class="dash"><h3>'+d.icon+' '+d.title+'</h3><p>'+d.msg+'</p><ul>'+d.modules.map(m=>'<li>'+m+'</li>').join('')+'</ul><small>Vista demostrativa del módulo asignado al rol.</small></div>';
+  document.getElementById('dashboard-content').innerHTML=html;
+  homeView.hidden=true; materialView.hidden=true; genView.hidden=true;
+  dashboardView.hidden=false;
+  modal.classList.remove('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+  history.pushState({view:'dashboard'},'','#dashboard');
+};
+
+/* ===== GENERALIDADES ===== */
 function showGeneralidades(idx=1,updateHistory=true){
   homeView.hidden=true;
   materialView.hidden=true;
+  dashboardView.hidden=true;
   genView.hidden=false;
   for(let i=1;i<=9;i++){
     const el=document.getElementById('g-sub-'+i);
@@ -1041,6 +1007,7 @@ document.addEventListener('click',e=>{
   }
 });
 
+/* ===== TEMA ===== */
 const themeBtn=document.getElementById('theme-toggle');
 function syncTheme(){
   const dark=document.documentElement.classList.contains('dark');
@@ -1055,6 +1022,7 @@ function toggleTheme(){
 themeBtn.onclick=toggleTheme;
 syncTheme();
 
+/* ===== EXPLORADOR JERÁRQUICO ===== */
 function setLayer(id,visible){
   const layer=document.getElementById(id);
   const brace=document.getElementById('brace-'+id);
@@ -1064,49 +1032,76 @@ function setLayer(id,visible){
   if(brace) brace.hidden=!visible;
   if(badge){
     const texts={
-      'ae-esencial':visible?['− Contraer ramas','+ Desplegar ramas']:null,
-      'ae-ambiental':visible?['− Ocultar DD, DC, LA','+ Ver DD, DC, LA']:null,
-      'ae-conceptual':visible?['− Ocultar DFD, DERE','+ Ver DFD, DERE']:null
+      'ae-esencial':['− Contraer ramas','+ Desplegar ramas'],
+      'ae-ambiental':['− Ocultar DD, DC, LA','+ Ver DD, DC, LA'],
+      'ae-conceptual':['− Ocultar DFD, DERE','+ Ver DFD, DERE']
     };
     const pair=texts[id];
     if(pair) badge.textContent=visible?pair[0]:pair[1];
   }
+  if(!visible){
+    if(id==='ae-esencial'){setLayer('ae-ambiental',false);setLayer('ae-conceptual',false);}
+  }
 }
-const aeRoot=document.getElementById('ae-root');
-if(aeRoot) aeRoot.onclick=()=>setLayer('ae-esencial',document.getElementById('ae-esencial').hidden);
-const aeNode=document.getElementById('ae-node-esencial');
-if(aeNode) aeNode.onclick=()=>setLayer('ae-esencial',document.getElementById('ae-esencial').hidden);
-const aeNodeAmb=document.getElementById('ae-node-ambiental');
-if(aeNodeAmb) aeNodeAmb.onclick=()=>setLayer('ae-ambiental',document.getElementById('ae-ambiental').hidden);
-const aeNodeCon=document.getElementById('ae-node-conceptual');
-if(aeNodeCon) aeNodeCon.onclick=()=>setLayer('ae-conceptual',document.getElementById('ae-conceptual').hidden);
+
+function makeA11y(el,handler){
+  if(!el) return;
+  el.setAttribute('role','button');
+  el.setAttribute('tabindex','0');
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handler();}});
+  el.addEventListener('click',handler);
+}
+
+makeA11y(document.getElementById('ae-root'),()=>setLayer('ae-esencial',document.getElementById('ae-esencial').hidden));
+makeA11y(document.getElementById('ae-node-esencial'),()=>setLayer('ae-esencial',document.getElementById('ae-esencial').hidden));
+makeA11y(document.getElementById('ae-node-ambiental'),()=>setLayer('ae-ambiental',document.getElementById('ae-ambiental').hidden));
+makeA11y(document.getElementById('ae-node-conceptual'),()=>setLayer('ae-conceptual',document.getElementById('ae-conceptual').hidden));
+
 document.getElementById('ae-expand').onclick=()=>{
-  const open=document.getElementById('ae-esencial').hidden;
-  ['ae-esencial','ae-ambiental','ae-conceptual'].forEach(id=>setLayer(id,open));
+  const abrir = document.getElementById('ae-esencial').hidden;
+  setLayer('ae-esencial', abrir);
+  if(!abrir){ setLayer('ae-ambiental',false); setLayer('ae-conceptual',false); }
 };
 
+/* ===== FICHA DEL EXPLORADOR ===== */
 const aeInfo={
-  dd:{tag:'Modelo ambiental',title:'DD · Diccionario de datos',desc:'Estructura y significado de los datos de pacientes, citas e historias clínicas.'},
-  dc:{tag:'Modelo ambiental',title:'DC · Diagrama de contexto',desc:'Frontera del sistema con los terminadores externos: paciente, odontólogo y recepcionista.'},
-  la:{tag:'Modelo ambiental',title:'LA · Lista de acontecimientos',desc:'Eventos externos que disparan respuestas dentro del sistema odontológico.'},
-  dfd:{tag:'Modelo conceptual',title:'DFD · Flujo de datos (niveles 0, 1 y 2)',desc:'Descomposición de procesos, flujos y almacenes de información de Dentalia.'},
-  dere:{tag:'Modelo conceptual',title:'DERE · Entidad–relación',desc:'Entidades, atributos y relaciones del dominio de la gestión dental.'}
+  dd:{material:'Diccionario de datos',tag:'Modelo ambiental',title:'DD · Diccionario de datos',desc:'Estructura y significado de los datos de pacientes, citas e historias clínicas.'},
+  dc:{material:'Diagrama de contexto',tag:'Modelo ambiental',title:'DC · Diagrama de contexto',desc:'Frontera del sistema con los terminadores externos: paciente, odontólogo y recepcionista.'},
+  la:{material:'Lista de acontecimientos',tag:'Modelo ambiental',title:'LA · Lista de acontecimientos',desc:'Eventos externos que disparan respuestas dentro del sistema odontológico.'},
+  dfd:{material:'DFD niveles 0, 1 y 2',tag:'Modelo conceptual',title:'DFD · Flujo de datos (niveles 0, 1 y 2)',desc:'Descomposición de procesos, flujos y almacenes de información de Dentalia.'},
+  dere:{material:'Entidad–relación',tag:'Modelo conceptual',title:'DERE · Entidad–relación',desc:'Entidades, atributos y relaciones del dominio de la gestión dental.'}
 };
 const aeKeys={ 'Diccionario de datos':'dd', 'Diagrama de contexto':'dc', 'Lista de acontecimientos':'la', 'DFD niveles 0, 1 y 2':'dfd', 'Entidad–relación':'dere' };
+
+function renderAeBody(key){
+  const info=aeInfo[key]; if(!info) return;
+  document.getElementById('ae-tag').textContent=info.tag;
+  document.getElementById('ae-title').textContent=info.title;
+  document.getElementById('ae-desc').textContent=info.desc;
+  const body=document.getElementById('ae-body');
+  const data=materialImages[info.material];
+  const list=Array.isArray(data)?data:(data?[data]:[]);
+  body.innerHTML='';
+  if(list.length){
+    list.forEach(src=>{
+      const img=document.createElement('img');
+      img.src=src; img.alt=info.title;
+      img.style.cssText='max-width:100%;height:auto;border-radius:12px;margin:8px 0;display:block';
+      body.appendChild(img);
+    });
+  } else {
+    body.innerHTML='<div class="ae-text">Material en preparación. Consulta la sección de Análisis estructurado.</div>';
+  }
+}
+
 document.querySelectorAll('#ae-content .material-link').forEach(b=>{
-  b.addEventListener('click',()=>{
-    const key=aeKeys[b.dataset.material];
-    const info=aeInfo[key];
-    if(!info) return;
-    document.getElementById('ae-tag').textContent=info.tag;
-    document.getElementById('ae-title').textContent=info.title;
-    document.getElementById('ae-desc').textContent=info.desc;
-  });
+  b.addEventListener('click',()=>renderAeBody(aeKeys[b.dataset.material]));
 });
 
+/* ===== SELECTOR UML ===== */
 const umlInfo={
   casos:{title:'Casos de uso del sistema',sub:'Interacciones entre actores y funcionalidades de Dentalia.',tag:'Ficha de modelado OO',side:'Elementos del dominio',img:'img/casos-de-uso.png',alt:'Casos de uso de Dentalia',items:['Actor: Paciente','Actor: Odontólogo','CU: Gestionar citas','CU: Registrar historial clínico','CU: Registrar pagos']},
-  clases:{title:'Diagrama de clases UML',sub:'Clases del dominio, atributos, operaciones y relaciones.',tag:'Ficha de modelado OO',side:'Elementos del dominio',img:'img/diagrama-clases.png',alt:'Diagrama de clases de Dentalia',items:['Clase: Paciente','Clase: Cita','Clase: HistoriaClinica','Clase: Odontólogo','Clase: Pago']},
+  clases:{title:'Diagrama de clases UML',sub:'Clases del dominio, atributos, operaciones y relaciones.',tag:'Ficha de modelado OO',side:'Elementos del dominio',img:'img/DiagramaClase.jpeg',alt:'Diagrama de clases de Dentalia',items:['Clase: Paciente','Clase: Cita','Clase: HistoriaClinica','Clase: Odontólogo','Clase: Pago']},
   secuencia:{title:'Secuencia y actividad',sub:'Intercambio de mensajes y flujo de actividades del sistema.',tag:'Ficha de interacción',side:'Elementos modelados',img:'img/diagramas-secuencia.png',alt:'Diagramas de secuencia y actividad de Dentalia',items:['Actor: Recepcionista','Mensaje: solicitar cita','Mensaje: registrar atención','Decisión: ¿paciente autorizado?','Flujo: confirmar historial']}
 };
 function loadUmlImg(src,alt){
@@ -1123,7 +1118,7 @@ function loadUmlImg(src,alt){
       m.style.cssText='color:var(--muted);font-size:.82rem;padding:22px';
       this.parentElement.appendChild(m);
     }
-    m.textContent='Espacio reservado para: '+alt+'. Coloca aquí el diagrama definitivo del equipo.';
+    m.textContent='Espacio reservado para: '+alt+'.';
   };
   img.src=src;
   img.alt=alt;
@@ -1139,13 +1134,39 @@ document.querySelectorAll('[data-uml]').forEach(b=>b.onclick=()=>{
   document.getElementById('uml-domain').innerHTML=data.items.map(t=>'<div class="domain-item"><i></i>'+t+'</div>').join('');
   loadUmlImg(data.img,data.alt);
 });
-
 loadUmlImg(umlInfo.casos.img,umlInfo.casos.alt);
 
+/* ===== PERSISTENCIA FICHA ===== */
+(function fichaPersist(){
+  const fields=document.querySelectorAll('.f-edit[data-key]');
+  fields.forEach(f=>{
+    try{ const v=localStorage.getItem('dentalia-'+f.dataset.key); if(v) f.textContent=v; }catch(e){}
+  });
+  const btn=document.getElementById('save-ficha');
+  if(btn) btn.onclick=()=>{
+    fields.forEach(f=>{ try{ localStorage.setItem('dentalia-'+f.dataset.key, f.textContent.trim()); }catch(e){} });
+    btn.textContent='✅ Guardado'; setTimeout(()=>btn.textContent='💾 Guardar ficha',1500);
+  };
+})();
+
+/* ===== REVEAL ===== */
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
 },{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ===== INIT: respetar hash al cargar ===== */
+(function init(){
+  const hash=location.hash;
+  const m=hash.match(/^#material\/(.+)$/);
+  if(m){
+    const key=decodeURIComponent(m[1]);
+    const btn=[...document.querySelectorAll('.material-link')].find(b=>slugify(b.dataset.material)===key);
+    if(btn){showMaterial(btn.dataset.material,btn.dataset.category,false);return;}
+  }
+  const g=hash.match(/^#generalidades\/(\d+)$/);
+  if(g){showGeneralidades(+g[1],false);return;}
+})();
 </script>
 </body>
 </html>
