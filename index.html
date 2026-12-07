@@ -47,8 +47,6 @@ nav{display:flex;align-items:center;gap:5px}
 nav a,nav button.dropbtn{padding:9px 13px;border:0;border-radius:9999px;background:none;color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:750;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
 nav a:hover,nav button.dropbtn:hover{background:var(--soft);color:var(--pd);transform:translateY(-1px)}
 .nav-extra{display:flex;align-items:center;gap:8px}
-.nav-badge{padding:5px 10px;border-radius:9999px;background:linear-gradient(90deg,var(--p),var(--pd));color:#fff;font-size:.67rem;font-weight:900;white-space:nowrap}
-.nav-meta{font-size:.65rem;color:var(--muted);line-height:1.25;border-left:1px solid var(--line);padding-left:10px;white-space:nowrap}
 #theme-toggle{width:38px;height:38px;flex:none;border:0;border-radius:9999px;display:grid;place-items:center;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-dark));box-shadow:0 4px 0 rgba(180,70,40,.5);transition:transform .2s,box-shadow .2s}
 #theme-toggle:hover{transform:scale(1.08)}
 #theme-toggle:active{transform:translateY(3px);box-shadow:none}
@@ -85,6 +83,7 @@ main{max-width:1180px;margin:auto;padding:26px 20px 60px}
 .hero p strong{color:#fff}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .tooth{position:absolute;right:5%;top:12%;font-size:6rem;color:rgba(255,255,255,.82);text-shadow:0 0 35px rgba(142,216,248,.7);animation:float 5s ease-in-out infinite;pointer-events:none;z-index:1}
+
 .ficha{position:relative;z-index:2;background:rgba(255,255,255,.9);color:#163B52;border-radius:24px;padding:24px;border:1px solid rgba(255,255,255,.7);border-top:5px solid #FF8A65;box-shadow:0 24px 50px rgba(0,0,0,.25);animation:float 6s ease-in-out infinite}
 .ficha-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #dbe7ea}
 .ficha-head svg{width:46px;height:46px;flex:none;border-radius:12px;padding:7px;background:linear-gradient(135deg,#0AA6A6,#48B9E8);color:#fff}
@@ -139,8 +138,6 @@ html.dark .card .ico{color:#8ED8F8}
 .item b{color:var(--heading);font-size:.9rem}.item small{display:block;color:var(--muted);font-size:.75rem}
 .smallbtn{border:1px solid #a9cfcc;background:var(--soft);color:var(--pd);padding:8px 11px;border-radius:9px;cursor:pointer;font-weight:800;font-size:.76rem;white-space:nowrap;transition:all .2s}
 .smallbtn:hover{background:linear-gradient(135deg,var(--p),var(--pd));border-color:transparent;color:#fff;transform:translateY(-1px)}
-.viewer{margin-top:16px;padding:22px;text-align:center;border:1px dashed #a8dedd;border-radius:14px;color:var(--muted);background:linear-gradient(135deg,var(--surface-soft),var(--soft))}
-.viewer strong{display:block;color:var(--heading)}
 .note{background:rgba(255,244,235,.9);border:1px solid #ffd4bd;border-radius:12px;padding:13px;color:#895337;font-size:.85rem;margin-top:15px}
 html.dark .note{background:rgba(120,60,30,.25);border-color:rgba(255,138,101,.35);color:#ffc7ae}
 footer{background:linear-gradient(120deg,#123b66,#087c83);color:#fff;padding:30px 20px;margin-top:20px}
@@ -255,7 +252,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 .material-placeholder p{max-width:520px;color:var(--muted);margin:0;font-size:.88rem}
 .material-placeholder img{max-width:100%;height:auto;border-radius:12px;box-shadow:0 10px 24px var(--shadow)}
 
-/* ---------- Tutoriales ---------- */
 .tutorial-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .tutorial-card{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:18px;background:var(--surface-strong);border:1px solid var(--line);box-shadow:0 8px 24px var(--shadow);cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;text-align:left;color:var(--ink)}
 .tutorial-card:hover{transform:translateY(-5px);border-color:var(--p);box-shadow:0 16px 34px var(--shadow)}
@@ -268,7 +264,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 .tutorial-tag{align-self:flex-start;padding:4px 10px;border-radius:9999px;font-size:.65rem;font-weight:900;background:var(--soft);color:var(--pd)}
 .tutorial-card:hover .tutorial-tag{background:var(--p);color:#fff}
 
-/* ---------- Modal video ---------- */
 .video-modal{display:none;position:fixed;inset:0;background:rgba(0,10,20,.85);z-index:200;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
 .video-modal.show{display:flex;animation:fadeIn .25s ease-out}
 .video-modal-inner{width:min(960px,100%);position:relative;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -276,7 +271,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 .video-modal-close{position:absolute;top:-14px;right:-14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:2}
 .video-modal-title{color:#fff;padding:14px 20px;font-size:.92rem;font-weight:700;background:rgba(255,255,255,.06)}
 
-/* ---------- Dashboards por rol ---------- */
 .role-view{padding:20px 0}
 .role-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:24px;border-radius:20px;background:linear-gradient(120deg,var(--p),var(--pd));color:#fff;margin-bottom:22px;box-shadow:0 14px 34px rgba(8,124,131,.3)}
 .role-header .role-icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:2rem;flex:none}
@@ -381,36 +375,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
         </div>
       </div>
       <div class="dropdown">
-        <button class="dropbtn">Análisis estructurado ▾</button>
-        <div class="dropmenu">
-          <div class="dropmenu-title">Modelo esencial</div>
-          <button class="material-link" data-material="Modelo ambiental" data-category="estructurado">Modelo ambiental</button>
-          <button class="material-link" data-material="Diagrama de contexto" data-category="estructurado">Diagrama de contexto</button>
-          <button class="material-link" data-material="DFD niveles 0, 1 y 2" data-category="estructurado">DFD niveles 0, 1 y 2</button>
-          <button class="material-link" data-material="Entidad–relación" data-category="estructurado">Entidad–relación</button>
-          <button class="material-link" data-material="Diccionario de datos" data-category="estructurado">Diccionario de datos</button>
-        </div>
-      </div>
-      <div class="dropdown">
-        <button class="dropbtn">Diseño UML ▾</button>
-        <div class="dropmenu">
-          <div class="dropmenu-title">Modelado orientado a objetos</div>
-          <button class="material-link" data-material="Casos de uso" data-category="uml">Casos de uso</button>
-          <button class="material-link" data-material="Diagrama de clases" data-category="uml">Diagrama de clases</button>
-          <button class="material-link" data-material="Diagramas de secuencia" data-category="uml">Diagramas de secuencia</button>
-          <button class="material-link" data-material="Diagramas de actividad" data-category="uml">Diagramas de actividad</button>
-        </div>
-      </div>
-      <div class="dropdown">
-        <button class="dropbtn">Roles ▾</button>
-        <div class="dropmenu">
-          <div class="dropmenu-title">Acceso al sistema</div>
-          <button class="role-link" data-role="Paciente">Paciente</button>
-          <button class="role-link" data-role="Odontólogo">Odontólogo</button>
-          <button class="role-link" data-role="Recepcionista">Recepcionista</button>
-        </div>
-      </div>
-      <div class="dropdown">
         <button class="dropbtn">Tutoriales ▾</button>
         <div class="dropmenu">
           <div class="dropmenu-title">Recursos audiovisuales</div>
@@ -421,7 +385,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
       </div>
       <button class="btn" id="open">Iniciar sesión</button>
       <div class="nav-extra">
-        <span class="nav-badge">ADS · DENTALIA</span>
         <button id="theme-toggle" aria-label="Cambiar tema" aria-pressed="false" title="Cambiar a modo nocturno">
           <svg class="moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           <svg class="sun" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -440,14 +403,14 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
       <div>
         <div class="rise hero-badge"><i></i><span>Caso de estudio · Gestión odontológica</span></div>
         <h1>
-          <span class="rise" style="--d:.12s">Dentalia</span>
-          <span class="rise" style="--d:.3s"><span class="grad">Gestión dental integral</span></span>
+          <span class="rise" style="--d:.12s">Análisis y diseño</span>
+          <span class="rise" style="--d:.3s"><span class="grad">de un sistema odontológico</span></span>
         </h1>
         <div class="rise hero-bars" style="--d:.45s"><i></i><i></i><i></i></div>
-        <p class="rise" style="--d:.55s">Propuesta de análisis y diseño para apoyar la gestión de <strong>pacientes, citas e historial clínico</strong> de un consultorio dental, con acceso ordenado según el rol de cada usuario.</p>
+        <p class="rise" style="--d:.55s">Propuesta para apoyar la gestión de <strong>pacientes, citas e historial clínico</strong> de un consultorio dental, con acceso ordenado según el rol de cada usuario.</p>
         <div class="rise hero-actions" style="--d:.7s">
           <button class="btn btn-accent" data-home-target="proyecto">Explorar el proyecto</button>
-          <button class="btn btn-ghost" data-tab="uml">Ver modelado UML</button>
+          <button class="btn btn-ghost" data-home-target="analisis">Ver diagramas</button>
         </div>
       </div>
       <div class="rise" style="--d:.5s">
@@ -468,7 +431,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     <div class="bento-grid">
       <button class="bento wide reveal" data-home-target="analisis">
         <div class="bento-top">
-          <div class="ico"><svg><use href="#chart"/></svg></div>
+          <div class="ico"><svg><use href="#tooth"/></svg></div>
           <span class="badge" style="background:rgba(142,216,248,.25);color:#dff">Completado</span>
         </div>
         <div>
@@ -477,23 +440,23 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
           <div class="chips"><span class="chip">Modelo ambiental</span><span class="chip">DFD 0 · 1 · 2</span><span class="chip">Entidad–relación</span><span class="chip">Diccionario</span></div>
         </div>
       </button>
-      <button class="bento wide reveal" style="--d:.1s" data-material="DFD niveles 0, 1 y 2" data-category="estructurado">
+      <button class="bento wide reveal" style="--d:.1s" data-home-target="analisis">
         <div class="bento-top">
-          <div class="ico" style="background:linear-gradient(135deg,#FF8A65,#F26D45)"><svg><use href="#flow"/></svg></div>
+          <div class="ico" style="background:linear-gradient(135deg,#FF8A65,#F26D45)"><svg><use href="#play"/></svg></div>
           <span class="badge" style="background:rgba(255,255,255,.18);color:#fff">3 diagramas</span>
         </div>
-        <div><h3>Diagramas de flujo</h3><p>Contexto, descomposición de procesos y detalle del historial clínico.</p></div>
+        <div><h3>Diseño orientado a objetos</h3><p>Casos de uso, clases, secuencia y actividad del sistema dental.</p></div>
       </button>
-      <button class="bento reveal" style="--d:.2s" data-tab="uml">
+      <button class="bento reveal" style="--d:.2s" data-home-target="tutoriales">
         <div class="bento-top">
-          <div class="ico" style="background:linear-gradient(135deg,#48B9E8,#123B66)"><svg><use href="#code"/></svg></div>
-          <span class="badge" style="background:rgba(255,255,255,.18);color:#fff">UML</span>
+          <div class="ico" style="background:linear-gradient(135deg,#48B9E8,#123B66)"><svg><use href="#play"/></svg></div>
+          <span class="badge" style="background:rgba(255,255,255,.18);color:#fff">Video</span>
         </div>
-        <div><h3>Diseño orientado a objetos</h3><p>Casos de uso, clases, secuencia y actividad.</p></div>
+        <div><h3>Tutoriales</h3><p>Videos explicativos de los diagramas.</p></div>
       </button>
-      <button class="bento reveal" style="--d:.3s" data-home-target="documentacion">
+      <button class="bento reveal" style="--d:.3s" data-gen="1">
         <div class="bento-top"><span class="num grad">+9</span></div>
-        <div><h3>Apartados</h3><p>de documentación académica del proyecto.</p></div>
+        <div><h3>Generalidades</h3><p>Documentación académica del proyecto.</p></div>
       </button>
     </div>
   </section>
@@ -503,15 +466,15 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
   <button class="back-btn" data-home-target="inicio">← Volver a portada</button>
 
   <section id="proyecto">
-    <div class="head"><span class="kicker">01 · Presentación</span><h2>Sobre el proyecto</h2><p>Control de Gestión e Historial Clínico para un Consultorio Dental.</p></div>
+    <div class="head"><span class="kicker">01 · Presentación</span><h2>¿Qué es Dentalia?</h2><p>Un proyecto de análisis y diseño de software para un consultorio dental.</p></div>
     <div class="two">
-      <article class="card reveal"><div class="ico">⌕</div><h3>¿Qué busca Dentalia?</h3><p>Organizar la información del consultorio, apoyar el registro y seguimiento de citas y mantener disponible el historial clínico para el personal autorizado.</p></article>
-      <article class="card reveal" style="--d:.1s"><div class="ico">◎</div><h3>Objetivo general</h3><p>Analizar y diseñar un sistema de gestión e historial clínico que contribuya al control de pacientes, citas y atenciones odontológicas.</p></article>
+      <article class="card reveal"><div class="ico">⌕</div><h3>El problema</h3><p>Los registros manuales y dispersos dificultan el seguimiento clínico, la agenda de citas y el control de accesos.</p></article>
+      <article class="card reveal" style="--d:.1s"><div class="ico">◎</div><h3>La propuesta</h3><p>Modelar un sistema que centralice la información y permita a pacientes, odontólogos y recepcionistas operar según su rol.</p></article>
     </div>
   </section>
 
   <section id="analisis">
-    <div class="head"><span class="kicker">02 · Desarrollo del sistema</span><h2>Análisis y diseño</h2><p>Selecciona una metodología para consultar los diagramas. Los espacios se completan con los archivos finales del equipo.</p></div>
+    <div class="head"><span class="kicker">02 · Desarrollo del sistema</span><h2>Análisis y diseño</h2><p>Explora el modelo esencial o consulta el modelado orientado a objetos.</p></div>
 
     <div class="card reveal" style="margin-bottom:18px">
       <div class="ae-content-head">
@@ -582,26 +545,23 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     <div class="panel">
       <div class="tabs">
         <button class="tab active" data-show="estructurado">Análisis estructurado</button>
-        <button class="tab" data-show="uml">Análisis orientado a objetos (UML)</button>
+        <button class="tab" data-show="uml">Diseño orientado a objetos (UML)</button>
       </div>
-      <div class="tabcontent active" id="estructurado"><div class="items">
-        <div class="item"><div><b>Modelo ambiental</b><small>Entorno y límites del sistema.</small></div><button class="smallbtn material-link" data-material="Modelo ambiental" data-category="estructurado">Ver material</button></div>
-        <div class="item"><div><b>Diagrama de contexto</b><small>Actores y sistema principal.</small></div><button class="smallbtn material-link" data-material="Diagrama de contexto" data-category="estructurado">Ver material</button></div>
-        <div class="item"><div><b>DFD nivel 0</b><small>Procesos y flujos generales.</small></div><button class="smallbtn material-link" data-material="DFD nivel 0" data-category="estructurado">Ver material</button></div>
-        <div class="item"><div><b>DFD nivel 1</b><small>Descomposición de procesos.</small></div><button class="smallbtn material-link" data-material="DFD nivel 1" data-category="estructurado">Ver material</button></div>
-        <div class="item"><div><b>DFD nivel 2</b><small>Detalle de un proceso.</small></div><button class="smallbtn material-link" data-material="DFD nivel 2" data-category="estructurado">Ver material</button></div>
-        <div class="item"><div><b>Entidad–relación</b><small>Entidades y relaciones de datos.</small></div><button class="smallbtn material-link" data-material="Diagrama entidad-relación" data-category="estructurado">Ver material</button></div>
-        <div class="item"><div><b>Diccionario de datos</b><small>Descripción de los datos.</small></div><button class="smallbtn material-link" data-material="Diccionario de datos" data-category="estructurado">Ver material</button></div>
+      
+      <!-- Pestaña Estructurado: Simplificada -->
+      <div class="tabcontent active" id="estructurado" style="text-align:center; padding: 20px 0;">
+        <p style="color:var(--muted); margin-bottom:16px; font-size:.9rem;">El modelo estructurado se compone del modelo ambiental (DD, DC, LA) y el modelo conceptual (DFD, DERE).</p>
+        <button class="btn" data-home-target="analisis">Explorar el modelo en el árbol superior ↑</button>
       </div>
-      <div class="viewer"><strong>Área de visualización</strong>Selecciona “Ver material” para mostrar aquí el espacio destinado al diagrama.</div></div>
 
+      <!-- Pestaña UML -->
       <div class="tabcontent" id="uml">
         <div class="gen-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:18px">
           <button class="ucard on" data-uml="casos"><span class="lbl">Diagrama</span><span class="name">Casos de uso</span></button>
           <button class="ucard" data-uml="clases"><span class="lbl">Diagrama</span><span class="name">Diagrama de clases</span></button>
           <button class="ucard" data-uml="secuencia"><span class="lbl">Diagrama</span><span class="name">Secuencia y actividad</span></button>
         </div>
-        <div class="uml-panel" style="margin-bottom:18px">
+        <div class="uml-panel">
           <div><h3 id="uml-title" style="margin:0 0 4px;color:var(--heading);font-family:'Trebuchet MS',sans-serif">Casos de uso del sistema</h3><p id="uml-sub" style="color:var(--muted);font-size:.84rem;margin:0 0 12px">Interacciones entre actores y funcionalidades de Dentalia.</p>
             <div class="uml-img"><img id="uml-img" alt="Diagrama UML de Dentalia"></div>
           </div>
@@ -613,29 +573,21 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
               <div class="domain-item"><i></i>CU: Registrar historial clínico</div>
               <div class="domain-item"><i></i>CU: Registrar pagos</div>
             </div>
-            <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:7px">
+            <div style="margin-top:12px">
               <button class="smallbtn material-link" data-material="Casos de uso" data-category="uml">Abrir material</button>
-              <button class="smallbtn" data-gen="5">Árbol de problemas</button>
             </div>
           </div>
         </div>
-        <div class="items">
-          <div class="item"><div><b>Casos de uso</b><small>Actores y funcionalidades.</small></div><button class="smallbtn material-link" data-material="Diagrama de casos de uso" data-category="uml">Ver material</button></div>
-          <div class="item"><div><b>Diagrama de clases</b><small>Clases, atributos y relaciones.</small></div><button class="smallbtn material-link" data-material="Diagrama de clases" data-category="uml">Ver material</button></div>
-          <div class="item"><div><b>Diagramas de secuencia</b><small>Interacción entre objetos.</small></div><button class="smallbtn material-link" data-material="Diagramas de secuencia" data-category="uml">Ver material</button></div>
-          <div class="item"><div><b>Diagramas de actividad</b><small>Flujo de actividades.</small></div><button class="smallbtn material-link" data-material="Diagramas de actividad" data-category="uml">Ver material</button></div>
-        </div>
-        <div class="viewer"><strong>Área de visualización UML</strong>Selecciona “Ver material” para mostrar aquí el espacio destinado al diagrama.</div>
       </div>
     </div>
   </section>
 
   <section id="roles">
-    <div class="head"><span class="kicker">03 · Acceso al sistema</span><h2>Roles y responsabilidades</h2><p>El acceso a la información se organiza según las funciones de cada participante.</p></div>
+    <div class="head"><span class="kicker">03 · Acceso al sistema</span><h2>Roles y responsabilidades</h2><p>El acceso a la información se organiza según las funciones de cada participante. Para ingresar, usa el botón "Iniciar sesión".</p></div>
     <div class="grid">
-      <article class="card reveal"><div class="ico">☺</div><h3>Paciente</h3><p>Solicita o consulta sus citas y puede consultar su propio historial clínico.</p><button class="smallbtn role-link" data-role="Paciente" style="margin-top:12px">Ver interfaz →</button></article>
-      <article class="card reveal" style="--d:.08s"><div class="ico">✚</div><h3>Odontólogo</h3><p>Registra y consulta información clínica, diagnósticos, tratamientos y su seguimiento.</p><button class="smallbtn role-link" data-role="Odontólogo" style="margin-top:12px">Ver interfaz →</button></article>
-      <article class="card reveal" style="--d:.16s"><div class="ico">▤</div><h3>Recepcionista</h3><p>Registra y actualiza pacientes, gestiona citas y registra pagos.</p><button class="smallbtn role-link" data-role="Recepcionista" style="margin-top:12px">Ver interfaz →</button></article>
+      <article class="card reveal"><div class="ico">☺</div><h3>Paciente</h3><p>Solicita o consulta sus citas y puede consultar su propio historial clínico.</p></article>
+      <article class="card reveal" style="--d:.08s"><div class="ico">✚</div><h3>Odontólogo</h3><p>Registra y consulta información clínica, diagnósticos, tratamientos y su seguimiento.</p></article>
+      <article class="card reveal" style="--d:.16s"><div class="ico">▤</div><h3>Recepcionista</h3><p>Registra y actualiza pacientes, gestiona citas y registra pagos.</p></article>
     </div>
   </section>
 
@@ -655,14 +607,14 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
         <p>Casos de uso, clases, secuencia y actividad del sistema Dentalia.</p>
       </button>
     </div>
-    <div class="note">Los videos se reproducen en un visor dentro de la misma página. Si tu equipo aún no grabó los videos definitivos, puedes reemplazar el enlace en el código por un video local (carpeta <code>img/</code>) o un enlace de YouTube.</div>
+    <div class="note">Si aún no has grabado los videos definitivos, puedes subirlos a la carpeta <code>img/</code> con el nombre <code>tutorial-estructurado.mp4</code> y <code>tutorial-uml.mp4</code>, o cambiar el código para usar YouTube.</div>
   </section>
 
   <section id="documentacion">
-    <div class="head"><span class="kicker">05 · Información académica</span><h2>Documentación del proyecto</h2></div>
-    <div class="panel"><p>La documentación debe incluir las generalidades, el marco teórico, la planificación, el análisis estructurado y el análisis orientado a objetos.</p>
-      <ul style="color:var(--muted);line-height:1.9"><li>Introducción, antecedentes y planteamiento del problema.</li><li>Objetivos, justificación, alcance y metodología.</li><li>Planificación por fases, actividades y cronograma.</li><li>Diagramas, diccionario de datos y explicaciones.</li></ul>
-      <button class="btn" style="margin-top:8px" data-gen="1">Abrir generalidades completas</button>
+    <div class="head"><span class="kicker">05 · Información académica</span><h2>Documentación académica</h2></div>
+    <div class="panel">
+      <p style="color:var(--muted); margin-bottom:16px">El proyecto cuenta con una sección dedicada a las generalidades, el marco teórico, la planificación y los objetivos.</p>
+      <button class="btn" data-gen="1">Abrir generalidades completas</button>
     </div>
   </section>
 </div>
@@ -673,6 +625,8 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
     <div><span class="kicker">Generalidades y marco teórico</span><h2 style="margin:4px 0;color:var(--heading);font-family:'Trebuchet MS',sans-serif;font-size:clamp(1.7rem,3vw,2.2rem)">Documentación del proyecto</h2></div>
     <button class="back-btn" data-home-target="inicio">← Volver al inicio</button>
   </div>
+
+  <div class="note" style="margin-bottom: 18px;">Los textos de esta sección son propuestas redactadas para Dentalia. El equipo debe ajustarlos y confirmarlos con los datos reales del consultorio antes de la entrega final.</div>
 
   <div id="g-sub-1" class="card tab-fade">
     <nav class="crumbs" data-c="Tabla de contenido"></nav>
@@ -701,7 +655,6 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
       <p class="reveal" style="--d:.1s"><strong>Dentalia</strong> se plantea como una propuesta de sistema para apoyar la gestión de pacientes, la agenda de citas y el historial clínico, permitiendo que cada participante acceda a la información que necesita según su rol: paciente, odontólogo o recepcionista.</p>
       <p class="reveal" style="--d:.2s">El proyecto desarrolla el análisis y diseño del sistema mediante dos enfoques complementarios: el <strong>análisis estructurado</strong>, para describir procesos y flujos de información, y el <strong>análisis orientado a objetos (UML)</strong>, para modelar actores, clases e interacciones.</p>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span class="chip">Análisis estructurado</span><span class="chip">UML</span><span class="chip">Historial clínico</span></div>
   </div>
 
   <div id="g-sub-3" class="card tab-fade" hidden>
@@ -923,14 +876,14 @@ function slugify(value){
     .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 }
 
-/* ===== Rutas de imágenes — TODAS apuntan a img/ ===== */
+/* ===== Rutas de imágenes ===== */
 const materialImages = {
   "Modelo ambiental": "img/modelo-ambiental.png",
   "Diagrama de contexto": "img/DiagramaContexto.png",
-  "DFD niveles 0, 1 y 2":["img/Nivel0.png","img/Nivelp1.png","img/Nivel1.png", "img/Nivel2.png"],
+  "DFD niveles 0, 1 y 2":["img/Nivel0.png","img/Nivelp1.png","img/Nivel1.png"],
   "DFD nivel 0": "img/Nivel0.png",
   "DFD nivel 1": ["img/Nivelp1.png","img/Nivel1.png"],
-  "DFD nivel 2": "img/Nivel2.png",
+  "DFD nivel 2": "",
   "Entidad–relación": "img/ModeloER.png",
   "Diagrama entidad-relación": "img/ModeloER.png",
   "Diccionario de datos": "img/diccionario-datos.png",
@@ -1159,9 +1112,6 @@ function showRole(role,updateHistory=true){
   nav.classList.remove('mobile');
   if(updateHistory) history.pushState({view:'role',role},'','#rol/'+encodeURIComponent(role));
 }
-document.querySelectorAll('.role-link').forEach(b=>{
-  b.addEventListener('click',e=>{e.stopPropagation();showRole(b.dataset.role)});
-});
 document.getElementById('role-back').onclick=()=>showHome();
 
 /* ===== Generalidades ===== */
@@ -1190,13 +1140,6 @@ document.addEventListener('click',e=>{
   if(g){ e.preventDefault(); showGeneralidades(+g.dataset.gen); return; }
   const h=e.target.closest('[data-home-target]');
   if(h){ e.preventDefault(); showHome(true,h.dataset.homeTarget); return; }
-  const t=e.target.closest('[data-tab]');
-  if(t){
-    e.preventDefault();
-    const tab=document.querySelector('.tab[data-show="'+t.dataset.tab+'"]');
-    if(tab) tab.click();
-    showHome(true,'analisis');
-  }
 });
 
 /* ===== Tema ===== */
@@ -1214,7 +1157,7 @@ function toggleTheme(){
 themeBtn.onclick=toggleTheme;
 syncTheme();
 
-/* ===== Explorador jerárquico (SIN bubbling) ===== */
+/* ===== Explorador jerárquico ===== */
 function setLayer(id,visible){
   const layer=document.getElementById(id);
   const brace=document.getElementById('brace-'+id);
