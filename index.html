@@ -402,9 +402,9 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
         <button class="dropbtn">Tutoriales ▾</button>
         <div class="dropmenu">
           <div class="dropmenu-title">Recursos audiovisuales</div>
-          <button data-home-target="tutoriales">Ver todos</button>
-          <button class="tutorial-link" data-video="estructurado">Diagramas estructurados</button>
-          <button class="tutorial-link" data-video="uml">Diagramas UML</button>
+          <button data-home-target="tutoriales">Ver tutorial</button>
+          <button class="tutorial-link" data-video="estructurado">Diagramas estructurado y UML </button>
+          
         </div>
       </div>
       <button class="btn" id="open">Iniciar sesión</button>
@@ -628,13 +628,13 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
   </section>
 
   <section id="tutoriales">
-    <div class="head"><span class="kicker">04 · Recursos de apoyo</span><h2>Tutoriales y documentación</h2><p>Videos breves que explican cómo se elaboró cada diagrama del proyecto.</p></div>
+    <div class="head"><span class="kicker">04 · Recursos de apoyo</span><h2>Tutorial y documentación</h2><p>Videos breves que explican cómo se elaboracion de los diagramas del proyecto Dentalia.</p></div>
     <div class="tutorial-grid">
-      <button class="tutorial-card reveal" data-video="estructurado">
+      <button class="tutorial-card reveal" data-video="general">
         <div class="tutorial-thumb"><svg viewBox="0 0 24 24"><use href="#play"/></svg></div>
-        <span class="tutorial-tag">Análisis estructurado</span>
-        <h3>Cómo elaborar los diagramas estructurados</h3>
-        <p>Modelo ambiental, diagrama de contexto y DFD explicados paso a paso.</p>
+        <span class="tutorial-tag">Análisis estructurado y UML</span>
+        <h3>Cómo elaborar los diagramas del proyecto</h3>
+        <p>Explicación general del modelo ambiental, contexto, DFD y de los diagramas UML de Dentalia.</p>
       </button>
       <button class="tutorial-card reveal" style="--d:.1s" data-video="uml">
         <div class="tutorial-thumb uml"><svg viewBox="0 0 24 24"><use href="#play"/></svg></div>
@@ -643,7 +643,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
         <p>Casos de uso, clases, secuencia y actividad del sistema Dentalia.</p>
       </button>
     </div>
-    <div class="note">Los videos se reproducen en un visor dentro de la misma página. Si tu equipo aún no grabó los videos definitivos, puedes reemplazar el enlace en el código por un video local (carpeta <code>img/</code>) o un enlace de YouTube.</div>
+  <div class="note">El video se reproduce en un visor dentro de la misma página. Coloca tu archivo en <code>img/tutorial-dentalia.mp4</code> o cambia la ruta en el código.</div>
   </section>
 
   <section id="documentacion">
@@ -1280,16 +1280,11 @@ loadUmlImg(umlInfo.casos.img,umlInfo.casos.alt);
 
 /* ===== Videos tutoriales ===== */
 const videos={
-  'estructurado':{
-    src:'img/tutorial-estructurado.mp4',
-    title:'Tutorial: Cómo elaborar los diagramas estructurados',
-    desc:'Aprende a construir el modelo ambiental, el diagrama de contexto y los DFD del proyecto.'
+  'general':{
+    src:'img/tutorial-dentalia.mp4',
+    title:'Tutorial: Diagramas estructurado y UML de Dentalia',
+    desc:'Explicacion general de los diagramas del proyecto.'
   },
-  'uml':{
-    src:'img/tutorial-uml.mp4',
-    title:'Tutorial: Cómo elaborar los diagramas UML',
-    desc:'Aprende a construir los casos de uso, clases, secuencia y actividad del sistema.'
-  }
 };
 const videoModal=document.getElementById('video-modal');
 const videoPlayer=document.getElementById('video-player');
