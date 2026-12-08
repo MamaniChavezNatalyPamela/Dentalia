@@ -273,7 +273,8 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 .video-modal-inner video,.video-modal-inner iframe{width:100%;aspect-ratio:16/9;display:block;border:0;background:#000}
 .video-modal-close{position:absolute;top:-14px;right:-14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:2}
 .video-modal-title{color:#fff;padding:14px 20px;font-size:.92rem;font-weight:700;background:rgba(255,255,255,.06)}
-
+.video-link{display:none;margin-top:10px;color:#8ED8F8;font-weight:700;font-size:.85rem;text-decoration:none}
+.video-link:hover{text-decoration:underline}
 .role-view{padding:20px 0}
 .role-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:24px;border-radius:20px;background:linear-gradient(120deg,var(--p),var(--pd));color:#fff;margin-bottom:22px;box-shadow:0 14px 34px rgba(8,124,131,.3)}
 .role-header .role-icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:2rem;flex:none}
@@ -403,7 +404,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
         <div class="dropmenu">
           <div class="dropmenu-title">Recursos audiovisuales</div>
           <button data-home-target="tutoriales">Ver tutorial</button>
-          <button class="tutorial-link" data-video="estructurado">Diagramas estructurado y UML </button>
+          <button class="tutorial-link" data-video="general">Diagramas estructurado y UML </button>
           
         </div>
       </div>
@@ -628,7 +629,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
   </section>
 
   <section id="tutoriales">
-    <div class="head"><span class="kicker">04 · Recursos de apoyo</span><h2>Tutorial y documentación</h2><p>Videos breves que explican cómo se elaboracion de los diagramas del proyecto Dentalia.</p></div>
+    <div class="head"><span class="kicker">04 · Recursos de apoyo</span><h2>Tutorial y documentación</h2><p>Videos que explica la elaboracion de los diagramas del proyecto Dentalia.</p></div>
     <div class="tutorial-grid">
       <button class="tutorial-card reveal" data-video="general">
         <div class="tutorial-thumb"><svg viewBox="0 0 24 24"><use href="#play"/></svg></div>
@@ -636,14 +637,8 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
         <h3>Cómo elaborar los diagramas del proyecto</h3>
         <p>Explicación general del modelo ambiental, contexto, DFD y de los diagramas UML de Dentalia.</p>
       </button>
-      <button class="tutorial-card reveal" style="--d:.1s" data-video="uml">
-        <div class="tutorial-thumb uml"><svg viewBox="0 0 24 24"><use href="#play"/></svg></div>
-        <span class="tutorial-tag">Diseño UML</span>
-        <h3>Cómo elaborar los diagramas UML</h3>
-        <p>Casos de uso, clases, secuencia y actividad del sistema Dentalia.</p>
-      </button>
-    </div>
-  <div class="note">El video se reproduce en un visor dentro de la misma página. Coloca tu archivo en <code>img/tutorial-dentalia.mp4</code> o cambia la ruta en el código.</div>
+       </div>
+    <div class="note">El video se reproduce en un visor dentro de la misma página. Coloca tu archivo en <code>img/tutorial-dentalia.mp4</code> o cambia la ruta en el código.</div>
   </section>
 
   <section id="documentacion">
@@ -843,8 +838,10 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
 <div class="video-modal" id="video-modal">
   <div class="video-modal-inner">
     <button class="video-modal-close" id="video-close">✕</button>
-    <video id="video-player" controls playsinline></video>
+    <iframe id="video-frame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none"></iframe>
+    <video id="video-player" controls playsinline style="display:none"></video>
     <div class="video-modal-title" id="video-title">Tutorial</div>
+    <a id="video-link" class="video-link" href="#" target="_blank" rel="noopener" style="display:none">Ver en YouTube ↗</a>
   </div>
 </div>
 
@@ -1277,42 +1274,52 @@ document.querySelectorAll('[data-uml]').forEach(b=>b.onclick=()=>{
   loadUmlImg(d.img,d.alt);
 });
 loadUmlImg(umlInfo.casos.img,umlInfo.casos.alt);
-
 /* ===== Videos tutoriales ===== */
 const videos={
   'general':{
-    src:'img/tutorial-dentalia.mp4',
+    src:'https://www.youtube.com/embed/PEGA_AQUI_EL_ID',
     title:'Tutorial: Diagramas estructurado y UML de Dentalia',
-    desc:'Explicacion general de los diagramas del proyecto.'
-  },
+    link:'https://www.youtube.com/watch?v=PEGA_AQUI_EL_ID'
+  }
 };
 const videoModal=document.getElementById('video-modal');
 const videoPlayer=document.getElementById('video-player');
+const videoFrame=document.getElementById('video-frame');
+const videoLink=document.getElementById('video-link');
+function closeVideo(){
+  videoPlayer.pause(); videoPlayer.src='';
+  videoFrame.src='';
+  videoModal.classList.remove('show');
+}
 document.querySelectorAll('[data-video]').forEach(b=>{
   b.addEventListener('click',e=>{
     e.stopPropagation();
-    const key=b.dataset.video;
-    const v=videos[key];
+    const v=videos[b.dataset.video];
     if(!v) return;
-    videoPlayer.src=v.src;
+    const isYT=/youtube\.com|youtu\.be/.test(v.src||'');
     document.getElementById('video-title').textContent=v.title;
+    if(isYT){
+      let embed=v.src;
+      const m=v.src.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]+)/);
+      if(m) embed='https://www.youtube.com/embed/'+m[1];
+      videoFrame.src=embed+'?autoplay=1';
+      videoFrame.style.display='block';
+      videoPlayer.style.display='none'; videoPlayer.src='';
+      videoLink.href=v.link || ('https://www.youtube.com/watch?v='+(m?m[1]:''));
+      videoLink.style.display='inline-block';
+    }else{
+      videoPlayer.src=v.src;
+      videoPlayer.style.display='block';
+      videoFrame.style.display='none'; videoFrame.src='';
+      videoLink.style.display='none';
+      videoPlayer.play().catch(()=>{});
+    }
     videoModal.classList.add('show');
-    videoPlayer.play().catch(()=>{});
     dropdowns.forEach(d=>d.classList.remove('open'));
   });
 });
-document.getElementById('video-close').onclick=()=>{
-  videoPlayer.pause();
-  videoPlayer.src='';
-  videoModal.classList.remove('show');
-};
-videoModal.onclick=e=>{
-  if(e.target===videoModal){
-    videoPlayer.pause();
-    videoPlayer.src='';
-    videoModal.classList.remove('show');
-  }
-};
+document.getElementById('video-close').onclick=closeVideo;
+videoModal.onclick=e=>{ if(e.target===videoModal) closeVideo(); };
 
 /* ===== Reveal animation ===== */
 const obs=new IntersectionObserver(entries=>{
