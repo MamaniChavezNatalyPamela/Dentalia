@@ -95,6 +95,8 @@ main{max-width:1180px;margin:auto;padding:26px 20px 60px}
 .f-edit{border:1px dashed #9cc9cc;border-radius:9px;padding:7px 10px;font-size:.78rem;font-weight:700;color:#123B66;background:#f6fcfc;min-height:33px;cursor:text;transition:border-color .2s,background .2s}
 .f-edit:hover{border-color:#FF8A65;background:#fff8f3}
 .f-edit:empty:before{content:attr(data-ph);color:#93a9b1;font-weight:600}
+  .f-edit ul{margin:0;padding-left:18px}
+.f-edit li{margin:3px 0}
 .ficha-note{font-size:.62rem;color:#8a9ea5;margin:6px 0 0}
 
 .bento-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
@@ -447,7 +449,7 @@ html.dark .material-heading{background:linear-gradient(120deg,rgba(8,70,80,.8),r
           <div class="f-row"><span class="f-label">Universidad</span><div class="f-edit" contenteditable="true" data-key="uni" data-ph="Universidad Mayor de San Andres" spellcheck="false"></div></div>
           <div class="f-row"><span class="f-label">Carrera</span><div class="f-edit" contenteditable="true" data-key="carrera" data-ph="Informatica" spellcheck="false"></div></div>
           <div class="f-row"><span class="f-label">Docente</span><div class="f-edit" contenteditable="true" data-key="docente" data-ph="Lic. Miguel Cotaña Mier" spellcheck="false"></div></div>
-          <div class="f-row"><span class="f-label">Integrantes</span><div class="f-edit" contenteditable="true" data-key="integrantes" data-ph= "<ul><li>Nataly Pamela Mamani Chavez</li><li>Gabriela Apaza Cauna</li> 
+                    <div class="f-row"><span class="f-label">Integrantes</span><div class="f-edit f-list" contenteditable="true" data-key="integrantes" data-ph="Un nombre por línea"><ul><li>Nataly Pamela Mamani Chavez</li><li>Gabriela Apaza Cauna</li><li>Liz Evelin Limachi Mamani</li><li>Keyla Estrella Huanca Condori</li></ul></div></div>
           <li> Liz Evelin Limachi Mamani </li><li>Keyla Estrella Huanca Condori</li></ul>" spellcheck="false"></div></div>
           <div class="f-row"><span class="f-label">Ciudad · Gestión</span><div class="f-edit" contenteditable="true" data-key="gestion" data-ph="Ej.: La Paz · 2026" spellcheck="false"></div></div>
           <p class="ficha-note">Los cambios se guardan en tu navegador.</p>
@@ -874,10 +876,12 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
 const FICHA_KEY='dentalia-ficha';
 function loadFicha(){
   try{
-    const data=JSON.parse(localStorage.getItem(FICHA_KEY)||'{}');
-    document.querySelectorAll('.f-edit').forEach(el=>{
-      const k=el.dataset.key;
-      if(data[k]) el.textContent=data[k];
+         if(data[k]) el.innerHTML=data[k];
+      el.addEventListener('input',()=>{
+        const newData=JSON.parse(localStorage.getItem(FICHA_KEY)||'{}');
+        newData[k]=el.innerHTML.trim();
+        localStorage.setItem(FICHA_KEY,JSON.stringify(newData));
+      });
       el.addEventListener('input',()=>{
         const newData=JSON.parse(localStorage.getItem(FICHA_KEY)||'{}');
         newData[k]=el.textContent.trim();
